@@ -1,76 +1,66 @@
 # Spatial Ledger
 
-A persistent local location ledger with SQLite R*Tree candidate filtering, spherical radius refinement, versioned edits, atomic imports, and recoverable archive/restore.
+A municipal asset review workbench using **580,938 real Calgary public-tree inventory records**, actual PostGIS spatial queries and a dark, locally rendered map. Inspect community mismatches, compare original records with geometry, review nearby assets and retain versioned local annotations without changing the publisher’s data.
 
-![Date-line search](docs/workbench.png)
+![Running Calgary inventory map](docs/screenshots/map-overview.jpg)
+
+## What it does
+
+- Loads the complete selected-field inventory, 313 community polygons, 4,702 hydrology features and 19,416 major-road segments from a hash-pinned public snapshot.
+- Computes real point-in-polygon coverage, overlapping/no-coverage outcomes, projected boundary distances, duplicate coordinates and attribute-quality review candidates.
+- Serves PostGIS vector tiles and exact projected-radius queries through a parameterized Go API. MapLibre renders the map with local IBM Plex Sans/Mono fonts and no external basemap service.
+- Keeps original source records inspectable beside their spatial result. Local reviews append with expected-version checks; stale saves return conflicts. Proposed positions stay separate from source geometry.
+- Exports the completed queue or radius query as QGIS-compatible GeoJSON, retaining original geometry, separate review properties and query scope. The explicit 10,000-feature limit prevents silent truncation.
+
+**Flags are review prompts, not tree-health findings or confirmed publisher errors.** Source dates, administrative codes and coordinate uncertainty can explain apparent mismatches.
 
 ## Run
 
-Requires Python 3.10+ with SQLite's R*Tree extension enabled. Standard Python distributions commonly include it; the test suite exercises it directly. No third-party packages or frontend build step:
+Requires Docker Compose, Python 3.13, Go 1.27.4 and Node.js 24. The complete frozen public source is included; no API key or paid service is needed.
 
-```sh
-python run.py
+```powershell
+python -m venv .runtime/venv
+.runtime/venv/Scripts/python.exe -m pip install -r requirements-gis.txt
+docker compose up -d --wait
+.runtime/venv/Scripts/python.exe scripts/load.py
+npm --prefix web ci
+npm --prefix web run build
+go run ./cmd/atlas --port 8900
 ```
 
-Open http://127.0.0.1:8000. Optional flags: `--port 8001 --db /path/to/points.sqlite3`. The default database lives in `data/points.sqlite3`, which is ignored by Git. A fresh checkout starts empty; load the fictional sample stations from the UI.
+Open **http://127.0.0.1:8900**. On Linux/macOS use `.runtime/venv/bin/python`. [Runbook](docs/RUNBOOK.md) covers verification, refresh, recovery and shutdown. The database binds to loopback port 5437; the app is a local single-user demonstration.
 
-## Interface
+The original Python/SQLite R\*Tree ledger and its 13 tests remain intact. Run it separately with `python run.py --port 8000`; [its original documentation](docs/legacy/README.md) is preserved.
 
-A compact search bar sits above the coordinate plot. Matching points appear in a distance-ordered column alongside it; select a location name or map point to open its editor. **Point records** opens the searchable ledger, import/export tools, and versioned record form. The distance-model explanation is expandable below the map.
+## In practice
 
-## Workflows
+| Investigation                               | Actual running interface                                           |
+| ------------------------------------------- | ------------------------------------------------------------------ |
+| Review a source/community mismatch          | ![Selected asset review](docs/screenshots/asset-review.jpg)        |
+| Inspect the original selected source fields | ![Source record](docs/screenshots/source-record.jpg)               |
+| Record a separate position proposal         | ![Local position proposal](docs/screenshots/position-proposal.jpg) |
+| Compare nearby source assets                | ![Radius query](docs/screenshots/radius-query.jpg)                 |
+| Reject a stale review                       | ![Version conflict](docs/screenshots/conflict.jpg)                 |
+| Use the map on a narrow screen              | ![Mobile workbench](docs/screenshots/mobile.jpg)                   |
+| Inspect an asset on mobile                  | ![Mobile review drawer](docs/screenshots/mobile-review.jpg)        |
 
-- Add or edit named latitude/longitude records. Edits include an expected record version; concurrent stale writes return HTTP 409 instead of silently overwriting changes.
-- Search by center and radius, or click the coordinate canvas to set a center. Presets demonstrate ordinary searches, crossing ±180°, pole-spanning bounds, and a whole-globe search.
-- Inspect active-record, index-candidate, and exact-match counts. Matches are ordered by computed distance, then record ID. The table shows at most 100; the JSON export includes all.
-- Archive records without deleting them, and restore them from the ledger. Archived points remain versioned but leave the spatial index and search results.
-- Import up to 500 points per batch; the entire batch succeeds or rolls back. The ledger holds 2,000 records including archived points.
-- Export active points as importable JSON. Imports **append** new records; identical names and coordinates are allowed. Exports omit internal IDs, versions, and archived records.
+[Actual browser actions and downloaded GeoJSON](docs/validation/browser-qa.json) · [Screenshot hashes and dimensions](docs/screenshots/manifest.json).
 
-Example import:
+## Verification
 
-```json
-{"points": [
-  {"name": "West relay", "latitude": -17, "longitude": 179.4},
-  {"name": "East relay", "latitude": -17, "longitude": -179.5}
-]}
-```
+The full source-to-PostGIS comparison reconciles every one of the 580,938 assets and every configured QA flag. Separate ray-casting checks cover 142 sampled points against the raw polygons; 48 radius cases check membership and ordering. Actual PostGIS fixtures exercise rollback, overlap/boundary semantics, quarantine, replay and concurrent review conflicts. **20 Python tests and 6 Go tests pass**, along with TypeScript/build checks. [Validation details and retained evidence](docs/VALIDATION.md).
 
-## Spatial model
+The accepted snapshot has 92,037 distinct flagged records: 81,663 incomplete-taxonomy records, 12,424 missing/non-positive diameters, 7,567 community mismatches, 109 points outside published communities, 1,476 assets sharing coordinates and 3,581 within 2 projected metres of a covering boundary. Categories overlap. No record has multiple covering communities in this snapshot; controlled fixtures test that case.
 
-Coordinates use latitude −90…90 and longitude −180…180 degrees; +180 is normalized to −180. Distances use a sphere with radius 6371.0088 km and a stable haversine/atan2 calculation. Radius is bounded to 0…20,100 km. Boundary inclusion uses a 1e−8 km numerical tolerance. “Exact” means exact membership under this spherical model, not survey-grade ellipsoidal distance.
+Metre calculations use EPSG:26912; original/export coordinates remain longitude/latitude. The selected WGS84-to-NAD83 operation declares **4 m transformation accuracy**. Numerical agreement between two implementations is not survey accuracy. The 2 m boundary flag marks uncertainty for review. [Spatial contract](docs/SPATIAL_CONTRACT.md).
 
-The radius produces conservative latitude/longitude candidate bounds. Bounds crossing the date line split into two rectangles; bounds reaching a pole span all longitudes. SQLite R*Tree overlap queries retrieve candidates, then distances from the original double-precision coordinates refine them. Candidate IDs are deduplicated before refinement.
+## Role and documentation
 
-SQLite stores R*Tree coordinates as outward-rounded 32-bit bounds, so overlap queries can include extra candidates without excluding valid point entries. See the [official SQLite R*Tree documentation](https://www.sqlite.org/rtree.html), particularly roundoff and overlap queries. This app retains the authoritative coordinates in a separate ordinary table.
+Grounded in the official [CRGL/DWB Junior GIS Developer description](https://crgl.ca/wp-content/uploads/2026/01/Junior_GIS_Developer-Jan2026.pdf): web mapping, field-data conversion/import, SQL/Python tools, data integrity and spatial troubleshooting. January 2026 is inferred only from the employer PDF path; **current vacancy status is not claimed**. This project uses PostGIS and QGIS-compatible exports, not an asserted ArcGIS deployment.
 
-The map is an equirectangular **coordinate canvas**, not a navigation basemap. Rectangles visualize index bounds, not a radius circle. Area and distance are distorted in this projection, especially near poles; use the computed distances for membership decisions. Sample station names and locations are illustrative.
+- [Architecture and concurrency](docs/ARCHITECTURE.md)
+- [Source/licence and exact acquisition manifest](docs/DATA.md)
+- [Job-source verification](docs/job-source.json)
+- [Conversational interview guide](docs/INTERVIEW.md)
 
-## Storage and API
-
-`spatial.py` owns validation, geometry, and storage. SQLite triggers update the R*Tree inside the same transaction as record inserts, moves, archives, and restores. `BEGIN IMMEDIATE` serializes capacity checks and versioned writes. Search reads use a transaction so candidate rows and active counts come from one snapshot. WAL mode permits concurrent readers; every request closes its connection.
-
-| Endpoint | Request / behavior |
-| --- | --- |
-| `GET /api/points` | All records, including versions and archive state |
-| `GET /api/samples` | Fictional starter records; does not save them |
-| `POST /api/points` | `{points:[...]}` atomic append |
-| `POST /api/search` | `{latitude,longitude,radius}` with radius in km |
-| `POST /api/points/{id}/edit` | `{version,point:{name,latitude,longitude}}` |
-| `POST /api/points/{id}/archive` | `{version}` |
-| `POST /api/points/{id}/restore` | `{version}` |
-
-The server binds to loopback, allowlists static assets, validates Host/Origin on requests, requires JSON for writes, limits request bodies to 400 KB, and exposes no database or source-file routes. This is a local single-user tool; it does not implement remote authentication, multi-tenant permissions, or a production deployment stack.
-
-## Verify
-
-Node.js 22+ is needed only for the frontend syntax check:
-
-```sh
-python -m unittest discover -s tests -v
-npm run check
-```
-
-13 Python tests cover known spherical distances, date-line splitting, pole-spanning queries, zero radius, exact boundary inclusion, whole-globe queries, and 180 searches over 503 points compared with an independent vector-cross/dot full scan. Storage tests cover persistence, R*Tree integrity, two concurrent writers with one successful version match, rollback after a deliberately injected mid-batch failure, archive/restore, capacity, strict input validation, and HTTP boundaries. CI runs Python 3.11/3.13 on Linux and Windows.
-
-Browser checks exercised sample loading, date-line/polar searches, search exports, create/move/archive/restore, and page reloads. A downloaded date-line report was independently checked. Runtime test records remain in the ignored local database; they are not published.
+Contains information licensed under the [Open Government Licence – City of Calgary](https://data.calgary.ca/stories/s/u45n-7awa/). Original application code: [MIT](LICENSE). Bundled typography and MapLibre licences: [third-party notices](docs/licenses).

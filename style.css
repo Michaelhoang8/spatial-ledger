@@ -1,12 +1,30 @@
+@font-face {
+  font-family: LedgerSans;
+  src: url('/assets/fonts/body.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: LedgerSans;
+  src: url('/assets/fonts/body-semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: LedgerMono;
+  src: url('/assets/fonts/mono.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
   font:
-    13px/1.5 Arial,
+    16px/1.5 LedgerSans,
     sans-serif;
-  color: #264842;
-  background: #f4f6f2;
-  --line: #cbd8cf;
-  --muted: #657c70;
-  --green: #2d695b;
+  color: #d3e1d6;
+  background: #102025;
+  --line: #395451;
+  --muted: #abc4b8;
+  --green: #a6d1b1;
 }
 * {
   box-sizing: border-box;
@@ -28,13 +46,13 @@ button,
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 3px;
-  background: #fff;
+  background: #172c30;
   cursor: pointer;
   font-size: 12px;
 }
 button:hover,
 .file:hover {
-  background: #e5eee6;
+  background: #28433d;
 }
 button:disabled {
   opacity: 0.4;
@@ -46,7 +64,7 @@ button:disabled {
   border-color: var(--green);
 }
 .primary:hover {
-  background: #215346;
+  background: #3d6c57;
 }
 header {
   display: flex;
@@ -54,11 +72,11 @@ header {
   gap: 10px;
   padding: 20px 24px;
   border-bottom: 1px solid var(--line);
-  background: white;
+  background: #172b2f;
 }
 h1 {
   font:
-    24px Georgia,
+    24px LedgerSans,
     serif;
   letter-spacing: -0.7px;
   margin: 0 auto 0 0;
@@ -83,7 +101,7 @@ select {
   padding: 9px 10px;
   width: 100%;
   min-width: 0;
-  background: white;
+  background: #172b2f;
   border: 1px solid var(--line);
   border-radius: 3px;
 }
@@ -103,7 +121,7 @@ input[type='checkbox'] {
   align-items: flex-end;
   gap: 18px;
   padding: 20px 24px;
-  background: #edf2eb;
+  background: #1b3535;
   border-bottom: 1px solid var(--line);
 }
 .search-bar > label:first-child {
@@ -141,7 +159,7 @@ input[type='checkbox'] {
 .map-scroll {
   overflow: auto;
   border: 1px solid var(--line);
-  background: #e8f0e6;
+  background: #162f33;
 }
 #map {
   width: 100%;
@@ -151,18 +169,18 @@ input[type='checkbox'] {
 }
 #map text {
   font:
-    10px Consolas,
+    10px LedgerMono,
     monospace;
-  fill: #597768;
+  fill: #b5cec1;
 }
 #map circle {
   cursor: pointer;
-  stroke: #f4f6f2;
+  stroke: #102025;
   stroke-width: 1;
 }
 #map circle:hover,
 #map circle:focus {
-  stroke: #244c40;
+  stroke: #d7eabc;
   stroke-width: 3;
 }
 .map-key {
@@ -174,7 +192,7 @@ input[type='checkbox'] {
   font-size: 10px;
 }
 .match-key {
-  color: #a46627;
+  color: #e9b580;
 }
 .metrics {
   display: flex;
@@ -188,7 +206,7 @@ input[type='checkbox'] {
 }
 .metrics strong {
   font:
-    23px Consolas,
+    23px LedgerMono,
     monospace;
   font-weight: 400;
 }
@@ -213,7 +231,7 @@ summary {
   min-width: 0;
   padding: 22px 20px;
   border-left: 1px solid var(--line);
-  background: #fff;
+  background: #172c30;
 }
 .section-head {
   display: flex;
@@ -251,16 +269,16 @@ summary {
 }
 .match strong {
   font:
-    12px Consolas,
+    12px LedgerMono,
     monospace;
   font-weight: 400;
-  color: #9b642c;
+  color: #e9b580;
   align-self: center;
 }
 .match small {
   grid-column: 1/-1;
   font:
-    11px Consolas,
+    11px LedgerMono,
     monospace;
   color: var(--muted);
 }
@@ -276,7 +294,7 @@ dialog {
   max-width: calc(100vw - 32px);
   max-height: calc(100svh - 40px);
   padding: 24px;
-  background: #f8faf6;
+  background: #1a3034;
   color: inherit;
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -325,7 +343,7 @@ dialog::backdrop {
 .record small {
   display: block;
   font:
-    10px/1.8 Consolas,
+    10px/1.8 LedgerMono,
     monospace;
   color: var(--muted);
 }
@@ -356,7 +374,7 @@ dialog::backdrop {
 }
 :focus-visible,
 .file:focus-within {
-  outline: 2px solid #2d695b;
+  outline: 2px solid #a6d1b1;
   outline-offset: 3px;
 }
 @media (max-width: 900px) {
@@ -442,4 +460,24 @@ dialog::backdrop {
   button {
     transition: background 0.15s;
   }
+}
+
+:root {
+  color-scheme: dark;
+}
+.primary {
+  background: #355b47;
+  color: #f3faed;
+  border-color: #64876c;
+}
+label,
+button,
+input,
+select,
+.file {
+  font-size: 14px;
+}
+small,
+summary {
+  font-size: 12px;
 }

@@ -1,0 +1,679 @@
+{
+  "version": 1,
+  "retrieved_utc": "2026-11-29T19:31:02.382359+00:00",
+  "licence": "Open Government Licence – City of Calgary",
+  "licence_url": "https://data.calgary.ca/stories/s/u45n-7awa/",
+  "attribution": "Contains information licensed under the Open Government Licence – City of Calgary.",
+  "sources": {
+    "trees": {
+      "dataset": "tfs4-3wwa",
+      "name": "Public Trees",
+      "key": "wam_id",
+      "fields": [
+        "wam_id",
+        "tree_asset_cd",
+        "asset_type",
+        "asset_subtype",
+        "common_name",
+        "genus",
+        "species",
+        "dbh_cm",
+        "comm_code",
+        "modified_dt",
+        "point"
+      ],
+      "count": 580938,
+      "rows_updated_at": 1795385116,
+      "metadata_sha256": "f2eda1dd5f91619035971bfccf5ee97e356fcf0c9473e4c859e297bbed83d961",
+      "metadata_url": "https://data.calgary.ca/api/views/tfs4-3wwa.json",
+      "pages": [
+        {
+          "file": "trees/0000000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=0",
+          "rows": 25000,
+          "sha256": "e06a66667b9be0b7d6d0c7b4d74f188d2468a1372baf5b3e3819b208ac81cb24",
+          "response_sha256": "3ef5439b895af649a95be070d2818f59f4b08ece09dab493b192db098529e538",
+          "bytes": 453149
+        },
+        {
+          "file": "trees/0025000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=25000",
+          "rows": 25000,
+          "sha256": "c653e8f88ed204870d7f583f082e0cbda4fab4f9dbb0906b18d7c387c77bc2fe",
+          "response_sha256": "9abe0d8881c900c5df2abdc0ac8866fb77f2cb788b3d0e24cf28ac17e13bf1b6",
+          "bytes": 469824
+        },
+        {
+          "file": "trees/0050000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=50000",
+          "rows": 25000,
+          "sha256": "366fefeacd181450a4a2c0abba0957df85bf37e9f3c4bd3b5e87941e9427941a",
+          "response_sha256": "534e12fbce2b4dba7fab1fc6a6ab65a4f5b5ca59ba253c8395d714534a684c56",
+          "bytes": 466056
+        },
+        {
+          "file": "trees/0075000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=75000",
+          "rows": 25000,
+          "sha256": "ff4752fa5a40e22331a18fcd3861110451380f0320698a3e7ecfbf09e6acb5bc",
+          "response_sha256": "0e8ddd98002d357759fa2304ffffc6fa0329dfd721811bdcb66aa3cc8329dabe",
+          "bytes": 455421
+        },
+        {
+          "file": "trees/0100000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=100000",
+          "rows": 25000,
+          "sha256": "5eb4bd947d5a66d79ee307c6fc49dd92505f21d089cf859913a1748ae16f612b",
+          "response_sha256": "506c809e7460ea8e794c14732014d56bea88889428f713addfb1c210db43b802",
+          "bytes": 476640
+        },
+        {
+          "file": "trees/0125000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=125000",
+          "rows": 25000,
+          "sha256": "5b8873118770e31f933037b3d14ec939af10fda3011c11f3f7c6184d304299f4",
+          "response_sha256": "60ae4553b0d8ac172bbf393dc07b5d5f2571afe6f101154a62a11b836817cb1d",
+          "bytes": 459590
+        },
+        {
+          "file": "trees/0150000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=150000",
+          "rows": 25000,
+          "sha256": "5bb625f16c425c7de1d3d13b7a6c8e64190f3fa5a5cc07c10ebfbcbde3a14518",
+          "response_sha256": "e7c4c3ca8709a7245c9a83930eaa6d996d571fedc9c4ebbca6250f73f6db0b9d",
+          "bytes": 448831
+        },
+        {
+          "file": "trees/0175000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=175000",
+          "rows": 25000,
+          "sha256": "eb93f897afc1fadc478ed4daf59a8fdc4562b31b3c529d5796b65df8c057476d",
+          "response_sha256": "70a049eca360408f22c20ff05d31d3a93da156c1c692c63bacf1cb28506acaee",
+          "bytes": 441322
+        },
+        {
+          "file": "trees/0200000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=200000",
+          "rows": 25000,
+          "sha256": "b788bb94e25a69c865de87c7223287e4efa65f2b5dd34e4519b08b11eb385d4d",
+          "response_sha256": "a6fe0bd179ff641a11914b1a60f47a60ac23d422120774e62300d8d845940a05",
+          "bytes": 437575
+        },
+        {
+          "file": "trees/0225000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=225000",
+          "rows": 25000,
+          "sha256": "1ba0379169300b7e34084f05905a2ad837bbc9ecc449f460eed81468dcc8692c",
+          "response_sha256": "b670ec2385a84ed5047299c837cfb36e567b31943c6d753de2b99ab39d94f5cc",
+          "bytes": 459799
+        },
+        {
+          "file": "trees/0250000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=250000",
+          "rows": 25000,
+          "sha256": "c230da3104259284bd454326f1ac5f90ca1505ac53ac84ddd7d6b548991d4a4e",
+          "response_sha256": "604a7e5adfc86c77ee460cd38437b761f1cdf4a89f6bea187a71059afa440263",
+          "bytes": 448819
+        },
+        {
+          "file": "trees/0275000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=275000",
+          "rows": 25000,
+          "sha256": "b0b6cd6d505b01801210a47d11d1903a12662ef69d96a810224747dad8c9daee",
+          "response_sha256": "7a9cf662f60f827895d3a9d2ea857df5e090de29b18e00ff910f889374dbd3fb",
+          "bytes": 482791
+        },
+        {
+          "file": "trees/0300000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=300000",
+          "rows": 25000,
+          "sha256": "6587b71b922f3997b8b516b4add2dde6590c8c9a3f503a77e4b9cf9908df0c3f",
+          "response_sha256": "b13f53f5639195599ad36eff0aa277866fdd9d2d1caf4f49dd75b6d15f9467a2",
+          "bytes": 448710
+        },
+        {
+          "file": "trees/0325000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=325000",
+          "rows": 25000,
+          "sha256": "4245cc5c05d7696df54fc3b58ae79b438dc4ec605665912479c0cb8c28ed43ce",
+          "response_sha256": "4ed1eb5a7b8ddae716dba20c93237deee3316a66a9647b916b68f0ca0e77ead9",
+          "bytes": 416191
+        },
+        {
+          "file": "trees/0350000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=350000",
+          "rows": 25000,
+          "sha256": "4640e27d015f75b8a4dfb9cd7cd58dfcb765d28c05d32fd7d9eac3681f8895af",
+          "response_sha256": "880a4e05b53dc4bf959a625fd7fac4f2efcca04eff1a32f14b658f3275565f9a",
+          "bytes": 445530
+        },
+        {
+          "file": "trees/0375000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=375000",
+          "rows": 25000,
+          "sha256": "f2de8f4c9a9a0850a2adc7c8bdd6f9c778d4c959dd609bcad62206741e6ec5d2",
+          "response_sha256": "ba5b08f8a47ed94b3ac968d488d95e50f2a191c8dd3d94bba02c302b027d13b4",
+          "bytes": 418299
+        },
+        {
+          "file": "trees/0400000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=400000",
+          "rows": 25000,
+          "sha256": "d0688de3c5a5377fb55d5fb9de82ae24908ad1b0834dfbe96413e65e916b2bf8",
+          "response_sha256": "2dcdc813c3a92880cfbabc37961f994e995049c7abd593775289d01d217700af",
+          "bytes": 455015
+        },
+        {
+          "file": "trees/0425000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=425000",
+          "rows": 25000,
+          "sha256": "5ffe9c1777632a2ad48c787a76e541e2a691863152f6f43e048097c826731528",
+          "response_sha256": "19c5aa7c04fb6b9879dd01a521173ddf02f4e71884abb429a9dfbaebaffbc0ad",
+          "bytes": 456310
+        },
+        {
+          "file": "trees/0450000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=450000",
+          "rows": 25000,
+          "sha256": "973200f2413bbce928a422ccc9438ce667285b2d2517da4f8d51d112041d9f06",
+          "response_sha256": "d8c5fef79a90351402f77b04761674b5158fb12854cb7e4c1e8e6d55a179c880",
+          "bytes": 453032
+        },
+        {
+          "file": "trees/0475000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=475000",
+          "rows": 25000,
+          "sha256": "5102bce1e19b973efc6203b5d290cc50a0335afee1bb72ff220f1cda28ca769f",
+          "response_sha256": "451a844f804427b1ccb3e1b7cba2d5aecfa0992a56022c3c5fe24b20facfba58",
+          "bytes": 445673
+        },
+        {
+          "file": "trees/0500000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=500000",
+          "rows": 25000,
+          "sha256": "29b572fb1e9de2ad3cdeb1ce962cfda76abaad42c5e584343c96f53644132480",
+          "response_sha256": "110fee5e402e40497bd5d46a4d78f0b679520a71ada955620aa0cea0c2e8bda3",
+          "bytes": 452178
+        },
+        {
+          "file": "trees/0525000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=525000",
+          "rows": 25000,
+          "sha256": "b7fe1040f62ced4f35d1fc85ba43774825042356309bdd2d54572bad58cf2a78",
+          "response_sha256": "3a67a5611b64fd4393dfbc49d8d2aab81d7332e87609cdf48c63b645c8c74723",
+          "bytes": 447861
+        },
+        {
+          "file": "trees/0550000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=550000",
+          "rows": 25000,
+          "sha256": "d1f47f984367e8bcce0d5db29342576368f4f4c7fed16f7474b2c8d1531177aa",
+          "response_sha256": "475983854318e1ffde7cad55013876713e039c8d99a6519fb040706f7b85020a",
+          "bytes": 445337
+        },
+        {
+          "file": "trees/0575000.json.gz",
+          "url": "https://data.calgary.ca/resource/tfs4-3wwa.json?%24select=wam_id%2Ctree_asset_cd%2Casset_type%2Casset_subtype%2Ccommon_name%2Cgenus%2Cspecies%2Cdbh_cm%2Ccomm_code%2Cmodified_dt%2Cpoint&%24order=wam_id&%24limit=25000&%24offset=575000",
+          "rows": 5938,
+          "sha256": "77e45e866016a1fc311b5451bedc4c3d76746310ebaa2abbf95fe34a8aaec199",
+          "response_sha256": "f0e557470adcdebfa7b423c208fe54e58e0fb47fd8d47367c382800d3f92c876",
+          "bytes": 102137
+        }
+      ]
+    },
+    "communities": {
+      "dataset": "surr-xmvs",
+      "name": "Community District Boundaries",
+      "key": "comm_code",
+      "fields": [
+        "comm_code",
+        "name",
+        "class",
+        "sector",
+        "multipolygon"
+      ],
+      "count": 313,
+      "rows_updated_at": 1793558284,
+      "metadata_sha256": "55c6c5a3ab840bc5032cec7016d2203a80d6179655fbe2a59b4f453602ead5d1",
+      "metadata_url": "https://data.calgary.ca/api/views/surr-xmvs.json",
+      "pages": [
+        {
+          "file": "communities/0000000.json.gz",
+          "url": "https://data.calgary.ca/resource/surr-xmvs.json?%24select=comm_code%2Cname%2Cclass%2Csector%2Cmultipolygon&%24order=comm_code&%24limit=500&%24offset=0",
+          "rows": 313,
+          "sha256": "3ea41601fb81859c2b24c1a0f6e306357395020ce29b843912213290c2677155",
+          "response_sha256": "0a9cb47474ef020f0379f30ee405588e252adae628f7ff519479467b2edc0e0f",
+          "bytes": 561495
+        }
+      ]
+    },
+    "water": {
+      "dataset": "47bt-eefd",
+      "name": "Hydrology",
+      "key": ":id",
+      "fields": [
+        ":id",
+        "feature_type",
+        "lake_name",
+        "multipolygon"
+      ],
+      "count": 4702,
+      "rows_updated_at": 1793572317,
+      "metadata_sha256": "af541f970609f181f743b196a5010f8105c40f57d9635f0a77cac7ae9d30cff2",
+      "metadata_url": "https://data.calgary.ca/api/views/47bt-eefd.json",
+      "pages": [
+        {
+          "file": "water/0000000.json.gz",
+          "url": "https://data.calgary.ca/resource/47bt-eefd.json?%24select=%3Aid%2Cfeature_type%2Clake_name%2Cmultipolygon&%24order=%3Aid&%24limit=500&%24offset=0",
+          "rows": 500,
+          "sha256": "474b88dc3eb3dcdb4d00d43acdcf1c110005d3a5d772c66591859c75bec79c3f",
+          "response_sha256": "e433ab26df8bb2600e15aae03973c24c1e69645e4c8527670a80e035ec52e8c1",
+          "bytes": 5051115
+        },
+        {
+          "file": "water/0000500.json.gz",
+          "url": "https://data.calgary.ca/resource/47bt-eefd.json?%24select=%3Aid%2Cfeature_type%2Clake_name%2Cmultipolygon&%24order=%3Aid&%24limit=500&%24offset=500",
+          "rows": 500,
+          "sha256": "3cfcc2fa6ca75670ed362147ea4ac2a13dac228e57a41931529069b775f826db",
+          "response_sha256": "fbbebad3aad19b9dd0e63f9761ee215218d02e751a471cf9747cb65de2dabd77",
+          "bytes": 1230961
+        },
+        {
+          "file": "water/0001000.json.gz",
+          "url": "https://data.calgary.ca/resource/47bt-eefd.json?%24select=%3Aid%2Cfeature_type%2Clake_name%2Cmultipolygon&%24order=%3Aid&%24limit=500&%24offset=1000",
+          "rows": 500,
+          "sha256": "9f399fc2558ebeeb491e520b0280056764db74d8c6841e4777e7f93bc10d4865",
+          "response_sha256": "dd24db831e1d78def0f1996ff1f36da304f9b95f3e8fda94fbcb9607183d988d",
+          "bytes": 767757
+        },
+        {
+          "file": "water/0001500.json.gz",
+          "url": "https://data.calgary.ca/resource/47bt-eefd.json?%24select=%3Aid%2Cfeature_type%2Clake_name%2Cmultipolygon&%24order=%3Aid&%24limit=500&%24offset=1500",
+          "rows": 500,
+          "sha256": "36ab267d6622a008e006e72785201d6d07d9d89299957e4057c773355592e0e9",
+          "response_sha256": "52c86ecb2c67ab8a84c9eac566e240e8a7919ae17f0a09a8ddbd58e66aad4abd",
+          "bytes": 581809
+        },
+        {
+          "file": "water/0002000.json.gz",
+          "url": "https://data.calgary.ca/resource/47bt-eefd.json?%24select=%3Aid%2Cfeature_type%2Clake_name%2Cmultipolygon&%24order=%3Aid&%24limit=500&%24offset=2000",
+          "rows": 500,
+          "sha256": "b5f3c9c32f9a95daa6b2ab6a6d61e81827c05c0c6130b31854ea32df1b38dc00",
+          "response_sha256": "88252ea99a0bd1eedce4f0671b4319a151ee72c2bfb5dd866e045266c457548d",
+          "bytes": 440994
+        },
+        {
+          "file": "water/0002500.json.gz",
+          "url": "https://data.calgary.ca/resource/47bt-eefd.json?%24select=%3Aid%2Cfeature_type%2Clake_name%2Cmultipolygon&%24order=%3Aid&%24limit=500&%24offset=2500",
+          "rows": 500,
+          "sha256": "e757096a3ad29a503b8da6727df97bd4fa84e4ab332cc6635e66af8715a45fd9",
+          "response_sha256": "9f70bceee0582e6b73d561328229e9c2967e7842f01f3510364f01e5da3a2c58",
+          "bytes": 327855
+        },
+        {
+          "file": "water/0003000.json.gz",
+          "url": "https://data.calgary.ca/resource/47bt-eefd.json?%24select=%3Aid%2Cfeature_type%2Clake_name%2Cmultipolygon&%24order=%3Aid&%24limit=500&%24offset=3000",
+          "rows": 500,
+          "sha256": "f5c1560b85bb80d2fac7eefdfd70dd768e0c18498e778c8c9aa18c9151c3932a",
+          "response_sha256": "7a4efd55c241a1b451224b269cee0172e485e2a2e1e905cb08b5cf32617ef94f",
+          "bytes": 240015
+        },
+        {
+          "file": "water/0003500.json.gz",
+          "url": "https://data.calgary.ca/resource/47bt-eefd.json?%24select=%3Aid%2Cfeature_type%2Clake_name%2Cmultipolygon&%24order=%3Aid&%24limit=500&%24offset=3500",
+          "rows": 500,
+          "sha256": "ffff07038d84cfe9fea0ddf8ce95c8fe848ec0abf462e3275dba3b3e2e3961e0",
+          "response_sha256": "4ee96adbb15c46e490e418d827f9ea49ec372b21766e261f756b5b950b8ca756",
+          "bytes": 185668
+        },
+        {
+          "file": "water/0004000.json.gz",
+          "url": "https://data.calgary.ca/resource/47bt-eefd.json?%24select=%3Aid%2Cfeature_type%2Clake_name%2Cmultipolygon&%24order=%3Aid&%24limit=500&%24offset=4000",
+          "rows": 500,
+          "sha256": "529c16b7527185e0532d5a29a67933515faf295d98692699a50cd9cb931af074",
+          "response_sha256": "9b6028ac880c65b42f32eb4deb4cb2b7cfa98dc95902691280a1ab7a9f20d6b7",
+          "bytes": 137040
+        },
+        {
+          "file": "water/0004500.json.gz",
+          "url": "https://data.calgary.ca/resource/47bt-eefd.json?%24select=%3Aid%2Cfeature_type%2Clake_name%2Cmultipolygon&%24order=%3Aid&%24limit=500&%24offset=4500",
+          "rows": 202,
+          "sha256": "8e4cd2c75e089b369b20fdb766c1af3033ec32d2988627264bc2ce57a6c7cced",
+          "response_sha256": "429def7f2f2e4b204a5a83f44584d5ff8277ea510349ca29cc86caa58edb8322",
+          "bytes": 37785
+        }
+      ]
+    },
+    "roads": {
+      "dataset": "tqjs-vnhy",
+      "name": "Major Road Network",
+      "key": ":id",
+      "fields": [
+        ":id",
+        "segment_id",
+        "full_name",
+        "ctp_class",
+        "built_status",
+        "the_geom"
+      ],
+      "count": 19416,
+      "rows_updated_at": 1795702066,
+      "metadata_sha256": "9c70edd70b32926bf7bb4ad550ef199ac3a715e2dbc1b56d2ee70a62327d0511",
+      "metadata_url": "https://data.calgary.ca/api/views/tqjs-vnhy.json",
+      "pages": [
+        {
+          "file": "roads/0000000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=0",
+          "rows": 500,
+          "sha256": "e3b917e9ac51d2776f0c3e0b02a19c025bb7a39fd4c83fee0e2d5bfd4694f7ff",
+          "response_sha256": "025f115bdf1b02d23cee1a4f628bf7e7d50ecca334597fd79b157d44c5a2d40e",
+          "bytes": 79364
+        },
+        {
+          "file": "roads/0000500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=500",
+          "rows": 500,
+          "sha256": "db5043d8cf34a442591327bf529356c038859d45489c76988f077295314c7af8",
+          "response_sha256": "a5a9e0cc8a04189a3eef1c6efd7b3612960cd6579221a155de9f91c81cc63ac7",
+          "bytes": 80574
+        },
+        {
+          "file": "roads/0001000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=1000",
+          "rows": 500,
+          "sha256": "f7d2efff280c2e272ef81cb42cbb7f2ba460040d18e629f5c7963a9ed603bbf9",
+          "response_sha256": "ccc42b98ba039ff49c4660622ef0171f52ad9a44802f28e643d2fab295323142",
+          "bytes": 70447
+        },
+        {
+          "file": "roads/0001500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=1500",
+          "rows": 500,
+          "sha256": "191e240f799e21c09ccc304ad0c0d33522fb47667dba4a887802062f536b1544",
+          "response_sha256": "3c6a9e21b308d37298c60e671de0909e738cd4292a522119b7009e26af45f2d0",
+          "bytes": 78934
+        },
+        {
+          "file": "roads/0002000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=2000",
+          "rows": 500,
+          "sha256": "b88cbda3d043acaea08f2b61c82f13d5cff4706ffa37dd5950e81546d37ab38c",
+          "response_sha256": "1a4e02b959f7a718becdd8bcf9669de06384a981dfefd9849f594d2dc1e334f6",
+          "bytes": 73688
+        },
+        {
+          "file": "roads/0002500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=2500",
+          "rows": 500,
+          "sha256": "88568e3e0c19f79f97a6307e5462a52a9efeea5b3d7a542ab80dacae44045fed",
+          "response_sha256": "bddbc29ccaafbc7c4974d92fbb9c0eec5cac55470a742139d19b6dc3e8cdbeb1",
+          "bytes": 79272
+        },
+        {
+          "file": "roads/0003000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=3000",
+          "rows": 500,
+          "sha256": "a51ff098f3bf2c66e52fce91f19974925858d96eae9a16ad5947e7fb8ccc0c0c",
+          "response_sha256": "0b0719e044477dbbfe054d9fd178f01f3e60ab58d988e8db3f51a815405b3c95",
+          "bytes": 76644
+        },
+        {
+          "file": "roads/0003500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=3500",
+          "rows": 500,
+          "sha256": "952c30438e1aa778ebfdf8fc529a1a4289de2ccc3ad8e6caf5307a38d76dd44f",
+          "response_sha256": "16ff298d1a2a647c3f8865eac7931a2706d8917683ced788e9427e8fd44474ae",
+          "bytes": 75361
+        },
+        {
+          "file": "roads/0004000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=4000",
+          "rows": 500,
+          "sha256": "51443c45fb7005979d4aaa4801531a61a81a59a753cd378b0047b70ea7b53898",
+          "response_sha256": "112b4159f5586f547a7b962d5d6c2c34af7b20d3dade6c0f71d515fd8aa13636",
+          "bytes": 83837
+        },
+        {
+          "file": "roads/0004500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=4500",
+          "rows": 500,
+          "sha256": "4c28523117c886d2bc530f57bd90545399e0107bde8f356db649a7390ab6414c",
+          "response_sha256": "8981ff2a8edf3c1c187a729d5e123606fa54cd73cbd937f88d2800f29aae570e",
+          "bytes": 77960
+        },
+        {
+          "file": "roads/0005000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=5000",
+          "rows": 500,
+          "sha256": "6070e708701162243e5351f3301ea81ea4adae177cff9f8a01f5da08d0c4e004",
+          "response_sha256": "6157807a4b1c84b00c46bfd9a10c089d0679e2edb7c90789e45171c85aa103c8",
+          "bytes": 78414
+        },
+        {
+          "file": "roads/0005500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=5500",
+          "rows": 500,
+          "sha256": "312d950ab70ae6d4f51cf1ce0a00822d316ed146c37499904a774d4bce750915",
+          "response_sha256": "03aa36ac8dacfac55a980000b7f93fc8ec932b86055c111854b461811852b57d",
+          "bytes": 80368
+        },
+        {
+          "file": "roads/0006000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=6000",
+          "rows": 500,
+          "sha256": "340a93b438f30053f14cbae107ac4b519881aaecba1ce30e645cc1dea0483ac4",
+          "response_sha256": "f4b4e077164a868925abd81db6d878c4620c0b08d999577a607cb5a5cf65c98d",
+          "bytes": 74031
+        },
+        {
+          "file": "roads/0006500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=6500",
+          "rows": 500,
+          "sha256": "7539e279760ca6a4d4b58b328b1e6d5052940cbcc558fd06a0c4f0164aae9a76",
+          "response_sha256": "7374607908f4a287fbff94691d8dccf18017deef19ccb0a5abbfdbb41cf01817",
+          "bytes": 78084
+        },
+        {
+          "file": "roads/0007000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=7000",
+          "rows": 500,
+          "sha256": "75fa0e21f579bcc793f8cf59b11e01f2ff51a8d6270ccc85982219032df94116",
+          "response_sha256": "891d54ffa278ec9f4db16f9643ee121da082cb36921e3dd503d86474193d56cf",
+          "bytes": 78593
+        },
+        {
+          "file": "roads/0007500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=7500",
+          "rows": 500,
+          "sha256": "8d016d4416d5aa096ccaddd46a67d54e0426aa6f7162bf1e48d1bed283359fbe",
+          "response_sha256": "c00682c1836784aa5db8ab295921ddcdecfcb3f9b87f54bc4c4b37b065ae15dd",
+          "bytes": 80420
+        },
+        {
+          "file": "roads/0008000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=8000",
+          "rows": 500,
+          "sha256": "0e6d6cf5d4d539ebe1f04aca476307eae73ba247c79dd62b84d8fa63071f8f74",
+          "response_sha256": "b3777530c225f54c334a17a95742afbf716c7b05eefaa217f19ebb173e7c060e",
+          "bytes": 74141
+        },
+        {
+          "file": "roads/0008500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=8500",
+          "rows": 500,
+          "sha256": "4055c0a91b8cc8a6ca605a7578304b420fc96997a51d474623a92db43738b5da",
+          "response_sha256": "4d116abdf76cd234c611be21d5c0df40467da62e36122c2a08d12b88db25dcb2",
+          "bytes": 76822
+        },
+        {
+          "file": "roads/0009000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=9000",
+          "rows": 500,
+          "sha256": "00ddd2f681a362acdc0557529cfe4534c7baf0cd5fe1045220c1be3098f8a5f6",
+          "response_sha256": "225909625a854d84cb229b5ded7ef7bd5ac22d0bf6d5645d7b00e782bc2541f2",
+          "bytes": 83775
+        },
+        {
+          "file": "roads/0009500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=9500",
+          "rows": 500,
+          "sha256": "4e8b606aa54cc9893f4cc007ce4da605d9c9bcb6d85ac91491d168cf08d495b1",
+          "response_sha256": "f27b15ae70afd043abe8889b0e40633d4e91d2f9ce9494f1bfc748033219afc5",
+          "bytes": 78578
+        },
+        {
+          "file": "roads/0010000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=10000",
+          "rows": 500,
+          "sha256": "3f6850ea1849d4e5c8d8c41adcd19478a0d26630debc9c0e7f4ebe61cd32a4f0",
+          "response_sha256": "aeaa46ac15738fda782b2025b7abfee07680ce5850b2748a90bd086461b1aafb",
+          "bytes": 70977
+        },
+        {
+          "file": "roads/0010500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=10500",
+          "rows": 500,
+          "sha256": "59a275f79722dee371afc493fa77335c44c93cb305420b6a12acfa98ccb6e78e",
+          "response_sha256": "870d8df8d3d38f5bdb7695d7d076122328c560185f66d681eb3b46979c642904",
+          "bytes": 79703
+        },
+        {
+          "file": "roads/0011000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=11000",
+          "rows": 500,
+          "sha256": "3044a30e74daf8f9e4602c0c7c1a8ae6cc702a794a4e97116547ee5bf38aa866",
+          "response_sha256": "5b61b11fa8eda145d4c88c2abf25d7391d025f62f1aea6cdbf5b3271c53f2ee8",
+          "bytes": 75981
+        },
+        {
+          "file": "roads/0011500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=11500",
+          "rows": 500,
+          "sha256": "4362e57d816bafd8241791ae7e5e68748881e116fd7dfc84139727941a1c3091",
+          "response_sha256": "04f5c97f35b727eaf5220dc11deb60c9d8ba3d2a6435ebed78e821a5198d67d3",
+          "bytes": 77104
+        },
+        {
+          "file": "roads/0012000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=12000",
+          "rows": 500,
+          "sha256": "7df08d6019ac2d4b69d5486832ead1cfa4f44c37c95b852151569c640aa475e2",
+          "response_sha256": "a824cec169577d82c41ff6b73164654f030aa78fc71fdba001e0f316c35bc391",
+          "bytes": 79959
+        },
+        {
+          "file": "roads/0012500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=12500",
+          "rows": 500,
+          "sha256": "2fe31293e706e5ecb7be2587d3293f221e149f42dced0896bed49345dd2f8a25",
+          "response_sha256": "4ae39cfa2720db5b2b4b70b58c80a1f9e9fd47d7e6f9b4b2e48424f4293c5090",
+          "bytes": 76174
+        },
+        {
+          "file": "roads/0013000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=13000",
+          "rows": 500,
+          "sha256": "29edddc6c2d1e30898058bb0dfa362d553724dd9bcc1a1a4ec5d89817e01ea91",
+          "response_sha256": "a5bd916dff499cbe5448d6f39def5be7a18704c1001168c4c4d488006908be25",
+          "bytes": 81519
+        },
+        {
+          "file": "roads/0013500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=13500",
+          "rows": 500,
+          "sha256": "4c10d145f600d9fec00ba1bb79d49cb3383c3f15676bdecffbc1ae1c2fbe6f22",
+          "response_sha256": "7b4e0593524d4ea5b57cafd5bf4f5c096f93f4e94c639b83a503b5c42a3849ba",
+          "bytes": 79223
+        },
+        {
+          "file": "roads/0014000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=14000",
+          "rows": 500,
+          "sha256": "26bf10b87faec7fb1106f156909b5c5436fce9d2046d4ef17a9ec19ffdc001b5",
+          "response_sha256": "7e0c24cae25281bfe46f5449ce8dd136672e9ff8fec519c7e534b50ff05478fe",
+          "bytes": 77921
+        },
+        {
+          "file": "roads/0014500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=14500",
+          "rows": 500,
+          "sha256": "8fce560362280daeac2413b19e0d093cebaca5f4ab2b50e2f7baafb568073a7f",
+          "response_sha256": "899e40ad4c964ef9736aada386848830d56d07fc1b814cbffc2bad5a49466c6d",
+          "bytes": 80000
+        },
+        {
+          "file": "roads/0015000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=15000",
+          "rows": 500,
+          "sha256": "755481fc6bdb32da0d31084479eff575f3e270e7370dfcfb79e0d01bfe10d5e2",
+          "response_sha256": "945682dc6ce909484bfcd2e3034d2dd41db4b3ce808631897f88b6c69ed0d2ef",
+          "bytes": 81166
+        },
+        {
+          "file": "roads/0015500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=15500",
+          "rows": 500,
+          "sha256": "2cc4f51a26affaf39b82d50eecee76ad114f36224805e59826d9d2bd5fa67deb",
+          "response_sha256": "37beeaad92b95420fe15cddda838f5eff41aa82dc0c390b62282c20a452936c5",
+          "bytes": 103961
+        },
+        {
+          "file": "roads/0016000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=16000",
+          "rows": 500,
+          "sha256": "15b45d293ceb19802888187b9c7dc9733f780607bdd2a388c45267e8a10474d8",
+          "response_sha256": "1e7861a1fca4382f59987a287c68e4ca827410cc314f1bd3a2b80488d54e477d",
+          "bytes": 85945
+        },
+        {
+          "file": "roads/0016500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=16500",
+          "rows": 500,
+          "sha256": "601b1e69d917c53dad11fc50d60040f2dca6e2091ab01271b6d37cdef1e0c34f",
+          "response_sha256": "09068fc651cfd39391fd271a624c06920c8a89c2f7e44b2f244f3f6eaf1825d2",
+          "bytes": 124390
+        },
+        {
+          "file": "roads/0017000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=17000",
+          "rows": 500,
+          "sha256": "f829345712e24b449b03fda9f34184525e8fcdce4cdffcea38ed6a88569d94fa",
+          "response_sha256": "d261de2854b7433a05d7d7b373e46d68484c50739364b840125df1ff1ccdb0fc",
+          "bytes": 123549
+        },
+        {
+          "file": "roads/0017500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=17500",
+          "rows": 500,
+          "sha256": "ffbaf581726e8139fd338c6c62c47056e87b7cd24b3375cdf206d7c865b1a6e6",
+          "response_sha256": "9134df90e705225edc63dbdaae736b5f8d2c64fd80d0cee5cdbaca21b05543f8",
+          "bytes": 123254
+        },
+        {
+          "file": "roads/0018000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=18000",
+          "rows": 500,
+          "sha256": "132dc5c697cd0a1ed23b83c9738c49e8e6ee6cd02e91f8250a0657ab843bc200",
+          "response_sha256": "a6465c0fb7d73dca0e1a948f42c015c9989faecb65e38d54ae9e8c00fc280676",
+          "bytes": 129108
+        },
+        {
+          "file": "roads/0018500.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=18500",
+          "rows": 500,
+          "sha256": "924e5d0cf2b9dd61881db53368ca1e8e8a5582eaa34e09904ebc87c2767cd0a4",
+          "response_sha256": "237862caaf6610b92bd734b7eb35541baa81cf23b489d4bc7bb7b7a54ed1dbbb",
+          "bytes": 121908
+        },
+        {
+          "file": "roads/0019000.json.gz",
+          "url": "https://data.calgary.ca/resource/tqjs-vnhy.json?%24select=%3Aid%2Csegment_id%2Cfull_name%2Cctp_class%2Cbuilt_status%2Cthe_geom&%24order=%3Aid&%24limit=500&%24offset=19000",
+          "rows": 416,
+          "sha256": "f41f1e8c265f782079f73b521f67ca3183182ba836a230488ff9a4bce338fae3",
+          "response_sha256": "cf74c143f14e492600a35483298c0beea2cb8f39aa0aab8bb77237075a156915",
+          "bytes": 103043
+        }
+      ]
+    }
+  }
+}

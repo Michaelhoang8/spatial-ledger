@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.gz -text
+*.jpg -text
+*.png -text
+*.woff2 -text
+*.ttf -text
+sources/**/metadata.json -text
+docs/validation/frontend-build.log -whitespace

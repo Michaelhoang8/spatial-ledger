@@ -1,0 +1,639 @@
+{
+  "id" : "surr-xmvs",
+  "name" : "Community District Boundaries",
+  "assetType" : "dataset",
+  "attribution" : "The City of Calgary",
+  "averageRating" : 0,
+  "category" : "Base Maps",
+  "createdAt" : 1471442098,
+  "description" : "Community district boundaries for the City of Calgary",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 6617,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 40448191,
+  "provenance" : "official",
+  "publicationAppendEnabled" : true,
+  "publicationDate" : 1709144734,
+  "publicationGroup" : 12575485,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1793558284,
+  "rowsUpdatedBy" : "rb3e-c97r",
+  "tableId" : 19467634,
+  "totalTimesRated" : 0,
+  "viewCount" : 16162,
+  "viewLastModified" : 1793558283,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1478646890,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 6194751,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1478646890,
+    "targetAudience" : "public",
+    "workflowId" : 2143,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "failureCount" : 0,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "55bi-hyk4",
+      "displayName" : "Calgary Open Data"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 590079897,
+    "name" : "CLASS",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "class",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 37907213,
+    "cachedContents" : {
+      "non_null" : "313",
+      "largest" : "Residual Sub Area",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Residential",
+        "count" : "223"
+      }, {
+        "item" : "Residual Sub Area",
+        "count" : "43"
+      }, {
+        "item" : "Industrial",
+        "count" : "43"
+      }, {
+        "item" : "Major Park",
+        "count" : "4"
+      } ],
+      "smallest" : "Industrial",
+      "count" : "313",
+      "cardinality" : "313"
+    },
+    "format" : { }
+  }, {
+    "id" : 590079898,
+    "name" : "CLASS_CODE",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "class_code",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 37907214,
+    "cachedContents" : {
+      "non_null" : "313",
+      "largest" : "4",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1",
+        "count" : "223"
+      }, {
+        "item" : "2",
+        "count" : "43"
+      }, {
+        "item" : "4",
+        "count" : "43"
+      }, {
+        "item" : "3",
+        "count" : "4"
+      } ],
+      "smallest" : "1",
+      "count" : "313",
+      "cardinality" : "313"
+    },
+    "format" : { }
+  }, {
+    "id" : 590079899,
+    "name" : "COMM_CODE",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "comm_code",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 37907215,
+    "cachedContents" : {
+      "non_null" : "313",
+      "largest" : "YKV",
+      "null" : "0",
+      "top" : [ {
+        "item" : "WGT",
+        "count" : "1"
+      }, {
+        "item" : "WAL",
+        "count" : "1"
+      }, {
+        "item" : "MOP",
+        "count" : "1"
+      }, {
+        "item" : "EFV",
+        "count" : "1"
+      }, {
+        "item" : "OGD",
+        "count" : "1"
+      }, {
+        "item" : "CAP",
+        "count" : "1"
+      }, {
+        "item" : "12A",
+        "count" : "1"
+      }, {
+        "item" : "BNF",
+        "count" : "1"
+      }, {
+        "item" : "MAN",
+        "count" : "1"
+      }, {
+        "item" : "SGH",
+        "count" : "1"
+      }, {
+        "item" : "S23",
+        "count" : "1"
+      }, {
+        "item" : "MAF",
+        "count" : "1"
+      }, {
+        "item" : "SPH",
+        "count" : "1"
+      }, {
+        "item" : "AYB",
+        "count" : "1"
+      }, {
+        "item" : "FAL",
+        "count" : "1"
+      }, {
+        "item" : "WSP",
+        "count" : "1"
+      }, {
+        "item" : "ROX",
+        "count" : "1"
+      }, {
+        "item" : "SFH",
+        "count" : "1"
+      }, {
+        "item" : "OAK",
+        "count" : "1"
+      }, {
+        "item" : "SAD",
+        "count" : "1"
+      } ],
+      "smallest" : "01B",
+      "count" : "313",
+      "cardinality" : "313"
+    },
+    "format" : { }
+  }, {
+    "id" : 590079900,
+    "name" : "NAME",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "name",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 37907216,
+    "cachedContents" : {
+      "non_null" : "313",
+      "largest" : "YORKVILLE",
+      "null" : "0",
+      "top" : [ {
+        "item" : "HIGHWOOD",
+        "count" : "1"
+      }, {
+        "item" : "ROYAL OAK",
+        "count" : "1"
+      }, {
+        "item" : "BRENTWOOD",
+        "count" : "1"
+      }, {
+        "item" : "SUNALTA",
+        "count" : "1"
+      }, {
+        "item" : "WEST HILLHURST",
+        "count" : "1"
+      }, {
+        "item" : "MONTEREY PARK",
+        "count" : "1"
+      }, {
+        "item" : "MOUNT PLEASANT",
+        "count" : "1"
+      }, {
+        "item" : "AURORA BUSINESS PARK",
+        "count" : "1"
+      }, {
+        "item" : "12A",
+        "count" : "1"
+      }, {
+        "item" : "GLENDEER BUSINESS PARK",
+        "count" : "1"
+      }, {
+        "item" : "BRITANNIA",
+        "count" : "1"
+      }, {
+        "item" : "AMBLERIDGE",
+        "count" : "1"
+      }, {
+        "item" : "WESTGATE",
+        "count" : "1"
+      }, {
+        "item" : "RICARDO RANCH",
+        "count" : "1"
+      }, {
+        "item" : "BAYVIEW",
+        "count" : "1"
+      }, {
+        "item" : "STONEGATE LANDING",
+        "count" : "1"
+      }, {
+        "item" : "12J",
+        "count" : "1"
+      }, {
+        "item" : "TEMPLE",
+        "count" : "1"
+      }, {
+        "item" : "NOSE HILL PARK",
+        "count" : "1"
+      }, {
+        "item" : "BANFF TRAIL",
+        "count" : "1"
+      } ],
+      "smallest" : "01B",
+      "count" : "313",
+      "cardinality" : "313"
+    },
+    "format" : { }
+  }, {
+    "id" : 590079901,
+    "name" : "SECTOR",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "sector",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 37907217,
+    "cachedContents" : {
+      "non_null" : "312",
+      "largest" : "WEST",
+      "null" : "1",
+      "top" : [ {
+        "item" : "CENTRE",
+        "count" : "62"
+      }, {
+        "item" : "SOUTH",
+        "count" : "58"
+      }, {
+        "item" : "NORTHEAST",
+        "count" : "45"
+      }, {
+        "item" : "NORTH",
+        "count" : "34"
+      }, {
+        "item" : "WEST",
+        "count" : "33"
+      }, {
+        "item" : "NORTHWEST",
+        "count" : "30"
+      }, {
+        "item" : "EAST",
+        "count" : "26"
+      }, {
+        "item" : "SOUTHEAST",
+        "count" : "24"
+      } ],
+      "smallest" : "CENTRE",
+      "count" : "313",
+      "cardinality" : "313"
+    },
+    "format" : { }
+  }, {
+    "id" : 590079902,
+    "name" : "SRG",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "srg",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 37907218,
+    "cachedContents" : {
+      "non_null" : "312",
+      "largest" : "N/A",
+      "null" : "1",
+      "top" : [ {
+        "item" : "ESTABLISHED",
+        "count" : "178"
+      }, {
+        "item" : "N/A",
+        "count" : "59"
+      }, {
+        "item" : "DEVELOPING",
+        "count" : "39"
+      }, {
+        "item" : "FUTURE",
+        "count" : "30"
+      }, {
+        "item" : "COMPLETE",
+        "count" : "6"
+      } ],
+      "smallest" : "COMPLETE",
+      "count" : "313",
+      "cardinality" : "313"
+    },
+    "format" : { }
+  }, {
+    "id" : 590079903,
+    "name" : "COMM_STRUCTURE",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "comm_structure",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 37907219,
+    "cachedContents" : {
+      "non_null" : "312",
+      "largest" : "UNDEVELOPED",
+      "null" : "1",
+      "top" : [ {
+        "item" : "1960s/1970s",
+        "count" : "45"
+      }, {
+        "item" : "1950s",
+        "count" : "44"
+      }, {
+        "item" : "EMPLOYMENT",
+        "count" : "42"
+      }, {
+        "item" : "UNDEVELOPED",
+        "count" : "33"
+      }, {
+        "item" : "2000s",
+        "count" : "32"
+      }, {
+        "item" : "1980s/1990s",
+        "count" : "31"
+      }, {
+        "item" : "BUILDING OUT",
+        "count" : "27"
+      }, {
+        "item" : "INNER CITY",
+        "count" : "25"
+      }, {
+        "item" : "OTHER",
+        "count" : "14"
+      }, {
+        "item" : "2010s",
+        "count" : "7"
+      }, {
+        "item" : "CENTRE CITY",
+        "count" : "6"
+      }, {
+        "item" : "2020s",
+        "count" : "3"
+      }, {
+        "item" : "PARKS",
+        "count" : "3"
+      } ],
+      "smallest" : "1950s",
+      "count" : "313",
+      "cardinality" : "313"
+    },
+    "format" : { }
+  }, {
+    "id" : 590079905,
+    "name" : "CREATED_DT",
+    "dataTypeName" : "date",
+    "description" : "",
+    "fieldName" : "created_dt",
+    "position" : 8,
+    "renderTypeName" : "date",
+    "tableColumnId" : 151630274,
+    "cachedContents" : {
+      "non_null" : "313",
+      "largest" : "2026-02-02T13:15:28.000Z",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2016-12-21T16:10:17.000Z",
+        "count" : "7"
+      }, {
+        "item" : "2016-12-21T16:10:05.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:10:10.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:12:12.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:10:03.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:10:18.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:12:14.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:10:15.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:10:13.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:10:07.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:10:24.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:10:14.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:10:28.000Z",
+        "count" : "6"
+      }, {
+        "item" : "2016-12-21T16:10:16.000Z",
+        "count" : "5"
+      }, {
+        "item" : "2016-12-21T16:10:04.000Z",
+        "count" : "5"
+      }, {
+        "item" : "2016-12-21T16:10:08.000Z",
+        "count" : "5"
+      }, {
+        "item" : "2016-12-21T16:10:27.000Z",
+        "count" : "5"
+      }, {
+        "item" : "2016-12-21T16:12:16.000Z",
+        "count" : "5"
+      }, {
+        "item" : "2016-12-21T16:10:29.000Z",
+        "count" : "5"
+      }, {
+        "item" : "2016-12-21T16:10:31.000Z",
+        "count" : "5"
+      } ],
+      "smallest" : "2016-12-21T16:10:00.000Z",
+      "count" : "313",
+      "cardinality" : "313"
+    },
+    "format" : {
+      "view" : "date_ymd"
+    }
+  }, {
+    "id" : 590079906,
+    "name" : "MODIFIED_DT",
+    "dataTypeName" : "date",
+    "description" : "",
+    "fieldName" : "modified_dt",
+    "position" : 9,
+    "renderTypeName" : "date",
+    "tableColumnId" : 151630275,
+    "cachedContents" : {
+      "non_null" : "313",
+      "largest" : "2026-08-27T22:07:33.000Z",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2024-03-26T14:52:19.000Z",
+        "count" : "3"
+      }, {
+        "item" : "2023-07-31T19:04:44.000Z",
+        "count" : "3"
+      }, {
+        "item" : "2020-12-02T11:37:01.000Z",
+        "count" : "2"
+      }, {
+        "item" : "2020-12-02T11:37:00.000Z",
+        "count" : "2"
+      }, {
+        "item" : "2026-03-20T00:42:13.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2025-01-22T08:19:01.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2023-06-12T23:49:43.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2023-04-13T13:48:44.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2023-04-13T13:48:19.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2023-03-06T22:34:21.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2025-09-08T19:53:05.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2025-01-22T08:19:05.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2025-12-18T10:37:45.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2025-09-10T09:31:36.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2024-12-12T13:34:30.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2023-04-13T00:07:41.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2023-01-16T22:05:20.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2026-02-02T14:52:11.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2024-01-03T16:33:15.000Z",
+        "count" : "1"
+      }, {
+        "item" : "2024-02-21T11:30:28.000Z",
+        "count" : "1"
+      } ],
+      "smallest" : "2016-12-21T16:10:08.000Z",
+      "count" : "313",
+      "cardinality" : "313"
+    },
+    "format" : {
+      "view" : "date_ymd"
+    }
+  }, {
+    "id" : 590079904,
+    "name" : "MULTIPOLYGON",
+    "dataTypeName" : "multipolygon",
+    "description" : "",
+    "fieldName" : "multipolygon",
+    "position" : 10,
+    "renderTypeName" : "multipolygon",
+    "tableColumnId" : 139668801,
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "License/Attribution" : {
+        "License URL" : "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa"
+      },
+      "Data Supplier" : {
+        "Organization" : "The City of Calgary",
+        "Business Unit" : "City and Regional Planning"
+      },
+      "Time/Date" : {
+        "Temporal Start Date" : "12/21/2016",
+        "Update Frequency" : "Irregular"
+      },
+      "Geospatial Information" : {
+        "Map Projection" : "EPSG:4326 WGS84",
+        "Dataset contains geospatial information" : "Yes"
+      }
+    },
+    "rowLabel" : "Community",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "55bi-hyk4",
+    "displayName" : "Calgary Open Data",
+    "profileImageUrlLarge" : "/api/users/55bi-hyk4/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/55bi-hyk4/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/55bi-hyk4/profile_images/TINY",
+    "screenName" : "Calgary Open Data",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "55bi-hyk4",
+    "displayName" : "Calgary Open Data",
+    "profileImageUrlLarge" : "/api/users/55bi-hyk4/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/55bi-hyk4/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/55bi-hyk4/profile_images/TINY",
+    "screenName" : "Calgary Open Data",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "boundary", "district" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

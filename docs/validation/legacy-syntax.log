@@ -1,0 +1,2 @@
+npm notice run spatial-ledger@1.0.0 check
+npm notice run node --check app.js

@@ -10,6 +10,9 @@ from spatial import Store, Conflict, Missing, SAMPLES
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {'/': ('index.html','text/html'), '/style.css': ('style.css','text/css'), '/app.js': ('app.js','text/javascript')}
+for name in ('body.woff2', 'body-semibold.woff2', 'mono.woff2'):
+    ASSETS['/assets/fonts/' + name] = ('assets/fonts/' + name, 'font/woff2')
+
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -6,3 +6,9 @@ data/
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
+.runtime/
+web/node_modules/
+web/dist/
+sources/.acquire-*/
+sources/current.tmp
+*.exe

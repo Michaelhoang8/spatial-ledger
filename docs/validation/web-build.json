@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "worker": {
+    "file": "maplibre-gl-worker-B9FtPRkf.mjs",
+    "bytes": 556631,
+    "sha256": "03106a5a6e0cff7d459d36f6ca0c3fdea15cfcacec85b5ad19370a49512de598"
+  },
+  "entry": "index-TITiKc2S.js",
+  "fonts": [
+    {
+      "file": "ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+    },
+    {
+      "file": "ibm-plex-sans-latin-400-normal-CDDApCn2.woff2",
+      "sha256": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"
+    },
+    {
+      "file": "ibm-plex-sans-latin-500-normal-6ng42L7E.woff2",
+      "sha256": "0717336fb31fcdcde4b8deb3675bb4a0f7f6d484864afcd6751ac29975962203"
+    },
+    {
+      "file": "ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2",
+      "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"
+    }
+  ]
+}

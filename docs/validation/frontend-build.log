@@ -1,0 +1,27 @@
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 12 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                0.47 kB │ gzip:   0.30 kB
+dist/assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff      13.14 kB
+dist/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2     14.70 kB
+dist/assets/ibm-plex-sans-latin-400-normal-CYLoc0-x.woff      22.10 kB
+dist/assets/ibm-plex-sans-latin-400-normal-CDDApCn2.woff2     22.58 kB
+dist/assets/ibm-plex-sans-latin-600-normal-Cu4Hd6ag.woff      23.87 kB
+dist/assets/ibm-plex-sans-latin-500-normal-BgVn5rGT.woff      23.91 kB
+dist/assets/ibm-plex-sans-latin-500-normal-6ng42L7E.woff2     24.18 kB
+dist/assets/ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2     24.25 kB
+dist/assets/maplibre-gl-worker-B9FtPRkf.mjs                  556.63 kB
+dist/assets/index-A6pmIUMg.css                                86.53 kB │ gzip:  14.19 kB
+dist/assets/index-TITiKc2S.js                              1,110.71 kB │ gzip: 307.58 kB
+
+✓ built in 250ms
+Built module-worker and local-font contracts passed.
+npm notice run spatial-ledger-map@2.0.0 build
+npm notice run tsc --noEmit && vite build && node scripts/verify-build.mjs
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

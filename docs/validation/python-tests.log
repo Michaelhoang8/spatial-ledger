@@ -1,0 +1,46 @@
+test_failed_import_retains_old_snapshot (test_pipeline.ImportTransactionTests.test_failed_import_retains_old_snapshot) ... ok
+test_geometry_flags_quarantine_and_idempotence (test_pipeline.ImportTransactionTests.test_geometry_flags_quarantine_and_idempotence) ... ok
+test_invalid_polygon_not_silently_repaired (test_pipeline.ImportTransactionTests.test_invalid_polygon_not_silently_repaired) ... ok
+test_bad_attribute_is_not_hidden_by_quarantine (test_pipeline.SourceContractTests.test_bad_attribute_is_not_hidden_by_quarantine) ... ok
+test_failed_refresh_preserves_accepted_pointer (test_pipeline.SourceContractTests.test_failed_refresh_preserves_accepted_pointer) ... ok
+test_geometry_contract (test_pipeline.SourceContractTests.test_geometry_contract) ... ok
+test_hash_and_path_fail_closed (test_pipeline.SourceContractTests.test_hash_and_path_fail_closed) ... ok
+test_boundary_headers_content_types_and_private_paths (test_spatial.APITests.test_boundary_headers_content_types_and_private_paths) ... 127.0.0.1 - - [29/Nov/2026 14:14:55] "GET /api/points HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 14:14:55] "POST /api/search HTTP/1.1" 403 -
+127.0.0.1 - - [29/Nov/2026 14:14:55] "POST /api/search HTTP/1.1" 415 -
+127.0.0.1 - - [29/Nov/2026 14:14:55] "POST /api/search HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 14:14:55] "GET /data/points.sqlite3 HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:14:55] "GET /.git/config HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:14:55] "GET /spatial.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:14:55] "PUT /api/points HTTP/1.1" 405 -
+ok
+test_crud_search_conflict_and_archive_api (test_spatial.APITests.test_crud_search_conflict_and_archive_api) ... 127.0.0.1 - - [29/Nov/2026 14:14:56] "POST /api/points HTTP/1.1" 201 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "POST /api/search HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "POST /api/points/1/edit HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "POST /api/points/1/archive HTTP/1.1" 409 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "POST /api/points/1/archive HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "POST /api/points/1/restore HTTP/1.1" 200 -
+ok
+test_static_assets_and_head_are_served_without_source_exposure (test_spatial.APITests.test_static_assets_and_head_are_served_without_source_exposure) ... 127.0.0.1 - - [29/Nov/2026 14:14:56] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "GET /assets/fonts/body.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "GET /assets/fonts/body-semibold.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "GET /assets/fonts/mono.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:14:56] "HEAD / HTTP/1.1" 200 -
+ok
+test_batch_validation_and_mid_transaction_failure_roll_back_all_rows (test_spatial.SpatialTests.test_batch_validation_and_mid_transaction_failure_roll_back_all_rows) ... ok
+test_capacity_includes_archived_points_and_rejects_extra_batch (test_spatial.SpatialTests.test_capacity_includes_archived_points_and_rejects_extra_batch) ... ok
+test_dateline_radius_splits_boxes_without_losing_neighbors (test_spatial.SpatialTests.test_dateline_radius_splits_boxes_without_losing_neighbors) ... ok
+test_indexed_search_matches_independent_vector_angle_scan (test_spatial.SpatialTests.test_indexed_search_matches_independent_vector_angle_scan) ... ok
+test_known_spherical_distances (test_spatial.SpatialTests.test_known_spherical_distances) ... ok
+test_optimistic_versions_allow_only_one_concurrent_writer (test_spatial.SpatialTests.test_optimistic_versions_allow_only_one_concurrent_writer) ... ok
+test_pole_queries_span_all_longitudes (test_spatial.SpatialTests.test_pole_queries_span_all_longitudes) ... ok
+test_strict_validation_and_missing_or_stale_records (test_spatial.SpatialTests.test_strict_validation_and_missing_or_stale_records) ... ok
+test_updates_archive_restore_and_persistence_keep_index_consistent (test_spatial.SpatialTests.test_updates_archive_restore_and_persistence_keep_index_consistent) ... ok
+test_zero_radius_boundary_and_world_search (test_spatial.SpatialTests.test_zero_radius_boundary_and_world_search) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.585s
+
+OK

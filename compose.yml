@@ -1,0 +1,22 @@
+name: spatial-ledger
+services:
+  db:
+    image: postgis/postgis:17-3.5@sha256:01a6a70e41e6c4467c8f55f6063555ed72db2d6662cd0d571040d42eadaeb6f6
+    ports:
+      - "127.0.0.1:5437:5432"
+    environment:
+      POSTGRES_DB: spatial_ledger
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: local-ledger-only
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "max_connections=24"]
+    mem_limit: 2g
+    cpus: 2
+    volumes:
+      - spatial-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledger -d spatial_ledger"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  spatial-data:

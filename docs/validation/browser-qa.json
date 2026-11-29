@@ -1,0 +1,67 @@
+{
+  "recorded_utc": "2026-11-29T20:17:20.267214+00:00",
+  "execution": "Actual local browser CUA interactions performed by root agent; this record and the file hashes were assembled by the analytics_engineering agent. No mocked or image-generated screens.",
+  "preview": "http://127.0.0.1:8900",
+  "source_snapshot": "14a66fd7503cbd95bd89ea1688beb8598660ba44ac2b61982daba86475d3fbe3",
+  "viewports": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "mobile_document_width": 390
+  },
+  "checks": [
+    {
+      "action": "Load map and query asset",
+      "result": "Actual PostGIS-backed roads, water polygons and inventory points rendered; local IBM Plex Sans loaded."
+    },
+    {
+      "action": "Inspect and annotate T-32000125",
+      "result": "Original coordinates retained; position proposal explicitly labelled workflow-test fixture. Revision 2 accepted after two saves."
+    },
+    {
+      "action": "Save stale revision 1 from another browser",
+      "result": "Visible conflict; reload shows exactly two accepted reviews."
+    },
+    {
+      "action": "Query and export 100 m radius",
+      "result": "Downloaded file contains all eight displayed IDs in identical order and explicit EPSG:26912 radius scope.",
+      "ids": [
+        "T-32000125",
+        "T-32000126",
+        "T-51176925",
+        "T-32000129",
+        "T-32182274",
+        "T-32000132",
+        "T-32314212",
+        "T-32491422"
+      ],
+      "file": "docs/validation/browser-radius.geojson",
+      "sha256": "af760cf6bd218dbb99a542815b27520d878662aed7739d0b607e4e628f49236b"
+    },
+    {
+      "action": "Interact immediately after reload",
+      "result": "Metadata-dependent controls remain disabled during initialization, then search works."
+    },
+    {
+      "action": "Review mobile map and asset drawer",
+      "result": "390 px document fits 390 px viewport; final fresh mobile tab has no warning/error logs."
+    }
+  ],
+  "resolved_findings": [
+    "MapLibre separately emitted worker was initially missing from Vite output; explicit worker URL and build byte/hash contract added.",
+    "Radius export originally used queue filters; corrected to the completed radius query and tested with exact membership/order.",
+    "Search during initialization originally accessed missing metadata; dependent controls and queue now have readiness gating."
+  ],
+  "limits": "Desktop overview/detail/source/proposal/conflict images precede the final export/startup corrections; their rendered views are unchanged. Radius and mobile checks use the corrected build. Position proposals are illustrative local workflow fixtures, not municipal corrections or survey findings. Browser observations are separate from automated numerical tests.",
+  "source_sha256": {
+    "web/src/main.ts": "5c12f682adb4e4c7a2c9822a467acd9fa98462131fc70b5030db0c2475196520",
+    "web/src/style.css": "fac9ffc3039e1c3c74c6756ecf7b70930f2ffc2ff29c34da6d1e86fc08da2af5",
+    "internal/atlas/server.go": "cfc199df0cbacb6b4683843b4ae40bb8f891a92630ba1d94f6c392c2441edf61",
+    "internal/atlas/map.go": "8fdc0bc615917884fb9509aacb43d3ffdf36a62bfa14b30cf7fd79b39a4644e7"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "spatial-ledger-map",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node scripts/verify-build.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-sans": "5.3.0",
+    "maplibre-gl": "6.20.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "7946.0.16",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "executed_utc": "2026-11-29T20:14:59.199445+00:00",
+  "source_hash_policy": "UTF-8 source bytes with CRLF normalized to LF; binary evidence uses exact bytes.",
+  "source_sha256": {
+    ".github/workflows/test.yml": "bc8980c67adae05d4facb1e00061fbb729229fd4e58fe279947a99f267d531da",
+    "app.js": "8e2a5eda894a853f3aef3868b9a231570ac9affb259d65b0369701ea1a81b447",
+    "cmd/atlas/main.go": "0b5e938adcb63c28af7c2f021dd2fe13771ae8da2e99edaaa8ad077207a2f54b",
+    "compose.yml": "32cebb71888501a461483e2307e898e9517f8cbc678277a8fca0e26b07a9272c",
+    "go.mod": "b6333ba1c425fabac6b94d03df666577a967cd93805c5bf361ee98ce9b31ceec",
+    "go.sum": "4e7e05768d607a1cc09d1dbe92d138751e9111200e8eadf2be5d7c99b189e834",
+    "index.html": "90af5ab9998dacfabfe41cd22943c5d8bc4b288d359ad64bcfff9698297ffd3c",
+    "internal/atlas/map.go": "8fdc0bc615917884fb9509aacb43d3ffdf36a62bfa14b30cf7fd79b39a4644e7",
+    "internal/atlas/server.go": "cfc199df0cbacb6b4683843b4ae40bb8f891a92630ba1d94f6c392c2441edf61",
+    "internal/atlas/server_test.go": "b14ebfde8f5a6942e8d53a8af6b774340a2f6361ba82c83873eb860a8cafcfdd",
+    "internal/atlas/transactions.go": "fd2ed7335a05e0654fb03f8470d3768d049db2dd8a68a59d5247fb9e90a198b4",
+    "requirements-gis.txt": "b399755b24ca7a92f40f18e5d5f8f8e1cc6fdf99f3682d24ff643f1804fe21ab",
+    "run.py": "80c21df7faaac8113f9289b5e65f044116bb475e1c4bfc34a9da61e2c0e8cdd6",
+    "scripts/acquire.py": "6fcbb69361512658bc1cf9a8ed80ff4c8f19f884305b55f05585a55be1f41367",
+    "scripts/checks.py": "eed28de41b7ab568876f94655d76833d3c2645e4a33bbe4ed741a4f950adec5e",
+    "scripts/load.py": "30e8a688c839b9c5f451c2fe93b3d1b6a12f2f656586bbaff5c49565b0b74489",
+    "scripts/verify_reference.py": "f4253ba87bc0b497f1ca29895970e296251bcfca1ae976b2fad5d53f31e5b460",
+    "spatial.py": "2bfe8c60e6e61a3f8edc93c9edfcf302439986857b5be8b19bd4a5db3631ea48",
+    "sql/quality.sql": "271ba83ffa5ce964c2bc52c980d6183f476fcc8f8578f4747cea53a7edd55d9f",
+    "sql/schema.sql": "3857a204cb528e80a5817dc20afceb94728abd866c0f225096dc21b18754a6a1",
+    "style.css": "d5549f6dfda961fa3c95bb50e2916a57a770f9be0e70856a6c05c5f72bdab66d",
+    "tests/test_pipeline.py": "f6b514807f2f37f610026781fd89d49318a586c4216d3822066236da137f47bf",
+    "tests/test_spatial.py": "a175fe9e0ffe397d67329f46953dc547fed50b82bd79c0913b55da381c7a52c1",
+    "web/index.html": "0178ba8e77a58eac5672085b771b3564706c37ecefc029682d8d912d217062b4",
+    "web/package-lock.json": "a06236ddea2e60bbf3219013f8e99ab97bc0866e07c52a3c5dfc62059d440361",
+    "web/package.json": "0efcc43f571c691381465aa5fbc53c0eed94dd0274ff36f211933e3ceca233ed",
+    "web/scripts/verify-build.mjs": "df65d9eb29e89ca0f052d3b7881727a08744a917ae0453e30dd9639c04e29392",
+    "web/src/env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "web/src/main.ts": "5c12f682adb4e4c7a2c9822a467acd9fa98462131fc70b5030db0c2475196520",
+    "web/src/style.css": "fac9ffc3039e1c3c74c6756ecf7b70930f2ffc2ff29c34da6d1e86fc08da2af5",
+    "web/tsconfig.json": "f4f716935efc1c8ec470cd3d64ba9230319ebb870dfbed4480efd5f3e74974df"
+  },
+  "source_unchanged_during_checks": true,
+  "commands": [
+    {
+      "name": "go-tests",
+      "command": [
+        "C:/Projects/The Great Wall/outputs/job-targeted-projects/seismic-event-pipeline/.runtime/go/bin/go.exe",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "exit_code": 0,
+      "log": "docs/validation/go-tests.log",
+      "sha256": "4babd83c4660b6d2058a7f3c995611bd96b89ee517456459f5daf65fb2f502a3"
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\spatial-ledger\\.runtime\\venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "docs/validation/python-tests.log",
+      "sha256": "1c08c7d2e12c635ca474716bc25d4527e4a4ed52ce2065f509bbe153e7e1f131"
+    },
+    {
+      "name": "frontend-build",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "docs/validation/frontend-build.log",
+      "sha256": "592a5f851d41e72aaa0b4e80c5abbfaeccc5b65be259c8d92d66ebad56cba463"
+    },
+    {
+      "name": "legacy-syntax",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "check"
+      ],
+      "exit_code": 0,
+      "log": "docs/validation/legacy-syntax.log",
+      "sha256": "9ec8b916bda4e2cae88c20dee1bc0903fee66e7781d86e59d012c4df81cb27f8"
+    }
+  ]
+}

@@ -161,7 +161,7 @@ class APITests(unittest.TestCase):
         self.assertEqual(self.request('PUT','/api/points',{})[0],405)
 
     def test_static_assets_and_head_are_served_without_source_exposure(self):
-        for path in ['/', '/app.js', '/style.css']:
+        for path in ['/', '/app.js', '/style.css', '/assets/fonts/body.woff2', '/assets/fonts/body-semibold.woff2', '/assets/fonts/mono.woff2']:
             status, body = self.request('GET', path)
             self.assertEqual(status, 200)
             self.assertTrue(body)

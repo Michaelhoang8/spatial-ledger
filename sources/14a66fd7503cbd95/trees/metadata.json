@@ -1,0 +1,474 @@
+{
+  "id" : "tfs4-3wwa",
+  "name" : "Public Trees",
+  "assetType" : "dataset",
+  "attribution" : "The City of Calgary",
+  "averageRating" : 0,
+  "category" : "Environment",
+  "createdAt" : 1516318400,
+  "description" : "Information about Calgary's urban forest, including the locations and types of trees on public land. To learn more, visit the <a href=\"https://maps.calgary.ca/TreeSchedule/\">Urban Forest Management map</a>.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 4681,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locale" : "en_US",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 38654491,
+  "provenance" : "official",
+  "publicationAppendEnabled" : true,
+  "publicationDate" : 1657312223,
+  "publicationGroup" : 14810719,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 562962772,
+  "rowsUpdatedAt" : 1795385116,
+  "rowsUpdatedBy" : "55bi-hyk4",
+  "tableId" : 18772803,
+  "totalTimesRated" : 0,
+  "viewCount" : 36428,
+  "viewLastModified" : 1795385102,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1521216003,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 4818957,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1521216003,
+    "targetAudience" : "public",
+    "workflowId" : 2143,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "failureCount" : 0,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "55bi-hyk4",
+      "displayName" : "Calgary Open Data"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 562962756,
+    "name" : "TREE_ASSET_CD",
+    "dataTypeName" : "text",
+    "description" : "The short-hand code used to identify the community and park number an asset resides in.",
+    "fieldName" : "tree_asset_cd",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087765,
+    "width" : 105,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962757,
+    "name" : "ASSET_TYPE",
+    "dataTypeName" : "text",
+    "description" : "The type of Parks asset",
+    "fieldName" : "asset_type",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087749,
+    "width" : 89,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962758,
+    "name" : "ASSET_SUBTYPE",
+    "dataTypeName" : "text",
+    "description" : "Deciduous trees will change colour and lose leaves in the fall, while Evergreen (Coniferous) trees will retain their needles throughout the winter.",
+    "fieldName" : "asset_subtype",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140036018,
+    "width" : 164,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962759,
+    "name" : "COMMON_NAME",
+    "dataTypeName" : "text",
+    "description" : "The non-scientific name given for a tree.",
+    "fieldName" : "common_name",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087751,
+    "width" : 147,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962760,
+    "name" : "HORT_CODE",
+    "dataTypeName" : "text",
+    "description" : "The short-hand code used by The City of Calgary to identify genus, species and cultivar.",
+    "fieldName" : "hort_code",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087752,
+    "width" : 88,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962761,
+    "name" : "GENUS",
+    "dataTypeName" : "text",
+    "description" : "The first part in the binomial species name of a tree.",
+    "fieldName" : "genus",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087753,
+    "width" : 77,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962762,
+    "name" : "SPECIES",
+    "dataTypeName" : "text",
+    "description" : "The second part in the binomial species name of a tree.",
+    "fieldName" : "species",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087754,
+    "width" : 89,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962763,
+    "name" : "CULTIVAR",
+    "dataTypeName" : "text",
+    "description" : "The cultivar name of the tree.",
+    "fieldName" : "cultivar",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087755,
+    "width" : 81,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962764,
+    "name" : "DBH_CM",
+    "dataTypeName" : "number",
+    "description" : "The diameter at breast height (approximately 1.4 m) of a tree in centimeters.",
+    "fieldName" : "dbh_cm",
+    "position" : 9,
+    "renderTypeName" : "number",
+    "tableColumnId" : 60087758,
+    "width" : 706,
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 562962765,
+    "name" : "MATURE_SIZE",
+    "dataTypeName" : "text",
+    "description" : "The expected size of a tree at full maturity.",
+    "fieldName" : "mature_size",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087759,
+    "width" : 84,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962766,
+    "name" : "RATING",
+    "dataTypeName" : "number",
+    "description" : "The rating of the tree species based on the Alberta Tree Species Rating Guide from the ISA (International Society of Arboriculture).",
+    "fieldName" : "rating",
+    "position" : 11,
+    "renderTypeName" : "number",
+    "tableColumnId" : 60087760,
+    "width" : 50,
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 562962767,
+    "name" : "APPRAISED_VALUE",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "appraised_value",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 140036019,
+    "format" : { }
+  }, {
+    "id" : 562962768,
+    "name" : "TREE_CONDITION_RATING_PERC",
+    "dataTypeName" : "number",
+    "description" : "The most recent condition of a tree given as a percentage, which is determined by trained Urban Forestry staff during their last visit to that tree.",
+    "fieldName" : "tree_condition_rating_perc",
+    "position" : 13,
+    "renderTypeName" : "number",
+    "tableColumnId" : 60087761,
+    "width" : 204,
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 562962769,
+    "name" : "HERITAGE_TREES",
+    "dataTypeName" : "text",
+    "description" : "A tree determined to be a Heritage Tree.",
+    "fieldName" : "heritage_trees",
+    "position" : 14,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087762,
+    "width" : 109,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962770,
+    "name" : "TREE_MAINTENANCE",
+    "dataTypeName" : "text",
+    "description" : "The current general maintenance level provided to the tree based up tree stage of life. ESTABLISH TREE – A young tree that needs help to get established and generally receives watering and higher maintenance; MAINTAIN TREE – An established, mature tree that only receives maintenance as needed; MAINTAIN SHRUB – Shrub that will only receive maintenance as needed; PLANT SITE – After a tree and its stump are removed, this indicates it may be a good spot to plant a new tree; STUMP REMOVAL – The tree has been removed, and a stump remains which requires removal.",
+    "fieldName" : "tree_maintenance",
+    "position" : 15,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087757,
+    "width" : 139,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962771,
+    "name" : "MAINTAINED_BY",
+    "dataTypeName" : "text",
+    "description" : "The organization currently responsible for maintenance of the asset.",
+    "fieldName" : "maintained_by",
+    "position" : 16,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087764,
+    "width" : 107,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962772,
+    "name" : "WAM_ID",
+    "dataTypeName" : "text",
+    "description" : "The unique identifier used to identify Parks assets.  Each tree has its own WAM_ID.",
+    "fieldName" : "wam_id",
+    "position" : 17,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087766,
+    "width" : 77,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962773,
+    "name" : "COMM_CODE",
+    "dataTypeName" : "text",
+    "description" : "The short-hand code used to identify the community an asset resides in.",
+    "fieldName" : "comm_code",
+    "position" : 18,
+    "renderTypeName" : "text",
+    "tableColumnId" : 60087767,
+    "width" : 83,
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 562962774,
+    "name" : "LOCATION_DETAIL",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "location_detail",
+    "position" : 19,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140036025,
+    "format" : { }
+  }, {
+    "id" : 562962775,
+    "name" : "SITE_ELEMENT_TYPE_DESCRIPTION",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "site_element_type_description",
+    "position" : 20,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140036020,
+    "format" : { }
+  }, {
+    "id" : 562962776,
+    "name" : "SITE_ELEMENT_MINORTYPE",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "site_element_minortype",
+    "position" : 21,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140036021,
+    "format" : { }
+  }, {
+    "id" : 562962777,
+    "name" : "HARDWARE",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "hardware",
+    "position" : 22,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140036022,
+    "format" : { }
+  }, {
+    "id" : 562962778,
+    "name" : "ACTIVE_DT",
+    "dataTypeName" : "date",
+    "description" : "",
+    "fieldName" : "active_dt",
+    "position" : 23,
+    "renderTypeName" : "date",
+    "tableColumnId" : 140036024,
+    "format" : {
+      "view" : "date_ymd"
+    }
+  }, {
+    "id" : 562962779,
+    "name" : "MODIFIED_DT",
+    "dataTypeName" : "date",
+    "description" : "",
+    "fieldName" : "modified_dt",
+    "position" : 24,
+    "renderTypeName" : "date",
+    "tableColumnId" : 140036023,
+    "format" : {
+      "view" : "date_ymd"
+    }
+  }, {
+    "id" : 562962780,
+    "name" : "POINT",
+    "dataTypeName" : "point",
+    "description" : "",
+    "fieldName" : "point",
+    "position" : 25,
+    "renderTypeName" : "point",
+    "tableColumnId" : 140005509,
+    "format" : { }
+  }, {
+    "id" : 562962781,
+    "name" : "Calgary Communities",
+    "dataTypeName" : "number",
+    "fieldName" : ":@computed_region_kxmf_bzkv",
+    "position" : 26,
+    "renderTypeName" : "number",
+    "tableColumnId" : 140181345,
+    "computationStrategy" : {
+      "source_columns" : [ "point" ],
+      "type" : "georegion_match_on_point",
+      "parameters" : {
+        "region" : "_kxmf-bzkv",
+        "primary_key" : "_feature_id"
+      }
+    },
+    "format" : { }
+  }, {
+    "id" : 562962782,
+    "name" : "Community District Boundaries - 2021",
+    "dataTypeName" : "number",
+    "fieldName" : ":@computed_region_qeuu_piif",
+    "position" : 27,
+    "renderTypeName" : "number",
+    "tableColumnId" : 142914990,
+    "computationStrategy" : {
+      "source_columns" : [ "point" ],
+      "type" : "georegion_match_on_point",
+      "parameters" : {
+        "region" : "_qeuu-piif",
+        "primary_key" : "_feature_id"
+      }
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "License/Attribution" : {
+        "License URL" : "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa"
+      },
+      "Data Supplier" : {
+        "Organization" : "The City of Calgary",
+        "Business Unit" : "Parks and Open Spaces-PK"
+      },
+      "Time/Date" : {
+        "Temporal Start Date" : "02/17/1893",
+        "Update Frequency" : "Weekly"
+      },
+      "Geospatial Information" : {
+        "Map Projection" : "EPSG:4326 WGS84",
+        "Dataset contains geospatial information" : "Yes"
+      }
+    },
+    "rowIdentifier" : 562962772,
+    "rowLabel" : "Tree",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "55bi-hyk4",
+    "displayName" : "Calgary Open Data",
+    "profileImageUrlLarge" : "/api/users/55bi-hyk4/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/55bi-hyk4/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/55bi-hyk4/profile_images/TINY",
+    "screenName" : "Calgary Open Data",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "55bi-hyk4",
+    "displayName" : "Calgary Open Data",
+    "profileImageUrlLarge" : "/api/users/55bi-hyk4/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/55bi-hyk4/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/55bi-hyk4/profile_images/TINY",
+    "screenName" : "Calgary Open Data",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "tree", "forest", "park", "deciduous", "evergreen" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

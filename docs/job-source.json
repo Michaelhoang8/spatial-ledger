@@ -1,0 +1,19 @@
+{
+  "employer": "CRGL / DWB",
+  "title": "Junior GIS Developer",
+  "location": "North Vancouver, British Columbia, Canada",
+  "url": "https://crgl.ca/wp-content/uploads/2026/01/Junior_GIS_Developer-Jan2026.pdf",
+  "verified_utc": "2026-11-29T19:44:03.577948+00:00",
+  "source_sha256": "a8fcf5218a1d1d3eeef8efcf47d9c366f9d6b13f6c51419f7798766aade2e169",
+  "date_evidence": "January 2026 appears in the official PDF path/filename. No independently stated posting date or current-open status was verified.",
+  "status": "Official employer PDF remains publicly accessible; used as a historical/recent technical role reference, not claimed currently open.",
+  "experience": "At least one year of web-mapping GIS experience; relevant GIS education.",
+  "responsibilities": [
+    "Web mapping feature development and maintenance",
+    "Incoming field-data conversion/import and spatial data management",
+    "GIS integrity QA/QC and troubleshooting",
+    "Python/SQL/JavaScript scripting",
+    "QGIS or Esri tool experience; PostgreSQL/PostGIS an asset"
+  ],
+  "project_mapping": "PostGIS source import, spatial QA, interactive municipal asset map, local versioned reviews and QGIS-compatible GeoJSON exports. Go is an implementation choice, not an employer requirement. No ArcGIS Server or Esri deployment claim."
+}

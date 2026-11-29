@@ -1,0 +1,70 @@
+{
+  "recorded_utc": "2026-11-29T20:17:20.267214+00:00",
+  "capture_method": "Actual root-agent CUA screenshots of the running local application; JPEG bytes preserved as captured.",
+  "browser_evidence": "../validation/browser-qa.json",
+  "source_snapshot": "14a66fd7503cbd95bd89ea1688beb8598660ba44ac2b61982daba86475d3fbe3",
+  "files": [
+    {
+      "path": "docs/screenshots/asset-review.jpg",
+      "bytes": 109404,
+      "sha256": "fca782a6849b7d4091ff0dbda7c41159aa22bcccc86514284a8895c1be32c62c",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "path": "docs/screenshots/conflict.jpg",
+      "bytes": 120379,
+      "sha256": "9d82c5876baa3a4b5c664a956c079a5cd43a068cf8bc8344f32a2345ad981d65",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "path": "docs/screenshots/map-overview.jpg",
+      "bytes": 158125,
+      "sha256": "ec2def91239ecf643277eb015e6b291b04184c142982a6631065be8a3d16ff71",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "path": "docs/screenshots/mobile-review.jpg",
+      "bytes": 35140,
+      "sha256": "b11c44bca189d2b839e81e60aac0bf53e5d4dc80523a58f07ad585bfca53893d",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "bytes": 44753,
+      "sha256": "e82b34883d44964210acc304fdd16ee18876cad8438f9336e5fdba3d7eb1626e",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "path": "docs/screenshots/position-proposal.jpg",
+      "bytes": 128697,
+      "sha256": "774632bae5b8038d83082acf9a3e39974e56c0162c4af2ce13ec3638e7fdf4a3",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "path": "docs/screenshots/radius-query.jpg",
+      "bytes": 125489,
+      "sha256": "748fc23129555d43834dff773cf259e638e6a230ee08a8cfbe1ea46b55d381f6",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "path": "docs/screenshots/source-record.jpg",
+      "bytes": 121186,
+      "sha256": "41325a2e0e0205352f36f4f4c06cd4fa0a086573011ad47986460fcca3975112",
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "source_sha256": {
+    "web/src/main.ts": "5c12f682adb4e4c7a2c9822a467acd9fa98462131fc70b5030db0c2475196520",
+    "web/src/style.css": "fac9ffc3039e1c3c74c6756ecf7b70930f2ffc2ff29c34da6d1e86fc08da2af5",
+    "internal/atlas/server.go": "cfc199df0cbacb6b4683843b4ae40bb8f891a92630ba1d94f6c392c2441edf61",
+    "internal/atlas/map.go": "8fdc0bc615917884fb9509aacb43d3ffdf36a62bfa14b30cf7fd79b39a4644e7"
+  }
+}

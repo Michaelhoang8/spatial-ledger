@@ -1,0 +1,203 @@
+{
+  "name": "Calgary public-tree review",
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "T-32000125",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.0864647,
+          51.1453676
+        ]
+      },
+      "properties": {
+        "flags": 4,
+        "review": {
+          "note": "Workflow test, revision 2: second browser saved this note. Proposal remains illustrative; no field survey or City record update.",
+          "status": "follow_up",
+          "version": 2,
+          "asset_id": "T-32000125",
+          "snapshot": "14a66fd7503cbd95bd89ea1688beb8598660ba44ac2b61982daba86475d3fbe3",
+          "created_at": "2026-11-29T20:10:57.808824+00:00",
+          "proposed_lat": 51.1454176,
+          "proposed_lon": -114.0864647
+        },
+        "wam_id": "T-32000125",
+        "asset_type": "TREE",
+        "distance_m": 0,
+        "common_name": "ELM, AMERICAN",
+        "source_sha256": "d3d85eb07e59be896f3241d716e48b464c02c31cd71b274dbf642937253ca703",
+        "source_community": "HID",
+        "spatial_communities": "PAN"
+      }
+    },
+    {
+      "id": "T-32000126",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.0865909,
+          51.1453397
+        ]
+      },
+      "properties": {
+        "flags": 4,
+        "review": null,
+        "wam_id": "T-32000126",
+        "asset_type": "TREE",
+        "distance_m": 9.362435239093065,
+        "common_name": "ELM, AMERICAN",
+        "source_sha256": "62a39a835fadf9453802a7d5ddaab0901dd559f97eb7df37202f1abd8b653421",
+        "source_community": "HID",
+        "spatial_communities": "PAN"
+      }
+    },
+    {
+      "id": "T-51176925",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.0863064,
+          51.1454105
+        ]
+      },
+      "properties": {
+        "flags": 4,
+        "review": null,
+        "wam_id": "T-51176925",
+        "asset_type": "TREE",
+        "distance_m": 12.064001130133834,
+        "common_name": "ELM, AMERICAN",
+        "source_sha256": "f4dc8f61bbe724447c42db2bf1524802c34e5a8676e34138519cb7a5a152285b",
+        "source_community": "HID",
+        "spatial_communities": "PAN"
+      }
+    },
+    {
+      "id": "T-32000129",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.0871337,
+          51.1452152
+        ]
+      },
+      "properties": {
+        "flags": 4,
+        "review": null,
+        "wam_id": "T-32000129",
+        "asset_type": "TREE",
+        "distance_m": 49.799591449621005,
+        "common_name": "ELM, AMERICAN",
+        "source_sha256": "2d97357233b37a069aa2e777a92505fb7afe6eed1b65e6c0376005d965c5b14d",
+        "source_community": "HID",
+        "spatial_communities": "PAN"
+      }
+    },
+    {
+      "id": "T-32182274",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.0856065,
+          51.1455795
+        ]
+      },
+      "properties": {
+        "flags": 4,
+        "review": null,
+        "wam_id": "T-32182274",
+        "asset_type": "TREE",
+        "distance_m": 64.52737333325216,
+        "common_name": "ELM, AMERICAN",
+        "source_sha256": "80087ca812a6df5c16f24e3d0d35a891d0aded9c763d06e8e06731de6dd251ce",
+        "source_community": "HID",
+        "spatial_communities": "PAN"
+      }
+    },
+    {
+      "id": "T-32000132",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.0854707,
+          51.1456111
+        ]
+      },
+      "properties": {
+        "flags": 4,
+        "review": null,
+        "wam_id": "T-32000132",
+        "asset_type": "TREE",
+        "distance_m": 74.659813876332,
+        "common_name": "ELM, AMERICAN",
+        "source_sha256": "edac80e3840fecdbbc66436247e62b0f61f5daee61b8457992ab17e6f8082702",
+        "source_community": "HID",
+        "spatial_communities": "PAN"
+      }
+    },
+    {
+      "id": "T-32314212",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.0853521,
+          51.1457488
+        ]
+      },
+      "properties": {
+        "flags": 4,
+        "review": null,
+        "wam_id": "T-32314212",
+        "asset_type": "SHRUB",
+        "distance_m": 88.67345144590767,
+        "common_name": "CARAGANA, COMMON",
+        "source_sha256": "b90c28a112a0e588280a41fee1bc58a512a7bdc5b8996b19c5e16c457e42a2bb",
+        "source_community": "HID",
+        "spatial_communities": "PAN"
+      }
+    },
+    {
+      "id": "T-32491422",
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.0852832,
+          51.1457653
+        ]
+      },
+      "properties": {
+        "flags": 4,
+        "review": null,
+        "wam_id": "T-32491422",
+        "asset_type": "SHRUB",
+        "distance_m": 93.78904157195741,
+        "common_name": "CARAGANA, COMMON",
+        "source_sha256": "3884a7be2c2875b73213a080ac953b5fcd9410ba8b26fb093cb3ff30cbead9b2",
+        "source_community": "HID",
+        "spatial_communities": "PAN"
+      }
+    }
+  ],
+  "attribution": "Contains information licensed under the Open Government Licence – City of Calgary.",
+  "query_scope": {
+    "kind": "radius",
+    "order": "distance_m,id",
+    "latitude": 51.1453676,
+    "radius_m": 100,
+    "longitude": -114.0864647,
+    "analysis_crs": "EPSG:26912",
+    "queue_filters_applied": false
+  },
+  "source_snapshot": "14a66fd7503cbd95bd89ea1688beb8598660ba44ac2b61982daba86475d3fbe3",
+  "coordinate_reference": "OGC:CRS84 longitude,latitude"
+}

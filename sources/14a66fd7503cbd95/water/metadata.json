@@ -1,0 +1,302 @@
+{
+  "id" : "47bt-eefd",
+  "name" : "Hydrology",
+  "assetType" : "dataset",
+  "averageRating" : 0,
+  "category" : "Environment",
+  "createdAt" : 1475871140,
+  "description" : "An extent of land covered by, intermittent and permanent, water bodies and watercourses. This includes both parcel bounding and non-parcel bounding occurrences. Includes the natural watercourses as follows: Bow River Elbow River Nose Creek West Nose Creek Fish Creek. This is a generalized version of the data set and is intended for cartographic purposes and faster drawing time.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 1116,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 37482957,
+  "provenance" : "official",
+  "publicationAppendEnabled" : true,
+  "publicationDate" : 1627338166,
+  "publicationGroup" : 13582578,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1793572317,
+  "rowsUpdatedBy" : "55bi-hyk4",
+  "tableId" : 18395485,
+  "totalTimesRated" : 0,
+  "viewCount" : 5143,
+  "viewLastModified" : 1793572310,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1475871326,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 3861239,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1475871326,
+    "targetAudience" : "public",
+    "workflowId" : 2143,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "failureCount" : 0,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "55bi-hyk4",
+      "displayName" : "Calgary Open Data"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 545536733,
+    "name" : "PERIMETER",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "perimeter",
+    "position" : 1,
+    "renderTypeName" : "number",
+    "tableColumnId" : 38930224,
+    "cachedContents" : {
+      "non_null" : "4702",
+      "largest" : "99628.15280397",
+      "null" : "0",
+      "top" : [ {
+        "item" : "91.37364917",
+        "count" : "1"
+      }, {
+        "item" : "1070.49880071",
+        "count" : "1"
+      }, {
+        "item" : "278.75768856",
+        "count" : "1"
+      }, {
+        "item" : "581.97381764",
+        "count" : "1"
+      }, {
+        "item" : "52.73404976",
+        "count" : "1"
+      }, {
+        "item" : "664.62231246",
+        "count" : "1"
+      }, {
+        "item" : "59.72062862",
+        "count" : "1"
+      }, {
+        "item" : "159.89531853",
+        "count" : "1"
+      }, {
+        "item" : "39.00595612",
+        "count" : "1"
+      }, {
+        "item" : "305.95062697",
+        "count" : "1"
+      }, {
+        "item" : "226.04333236",
+        "count" : "1"
+      }, {
+        "item" : "333.58414681",
+        "count" : "1"
+      }, {
+        "item" : "1441.13852687",
+        "count" : "1"
+      }, {
+        "item" : "1447.05161402",
+        "count" : "1"
+      }, {
+        "item" : "247.31392928",
+        "count" : "1"
+      }, {
+        "item" : "26.47809687",
+        "count" : "1"
+      }, {
+        "item" : "357.19336911",
+        "count" : "1"
+      }, {
+        "item" : "36.95827838",
+        "count" : "1"
+      }, {
+        "item" : "618.9173436",
+        "count" : "1"
+      }, {
+        "item" : "66.61550076",
+        "count" : "1"
+      } ],
+      "smallest" : "3.05327263",
+      "count" : "4702",
+      "cardinality" : "4702"
+    },
+    "format" : { }
+  }, {
+    "id" : 545536734,
+    "name" : "FEATURE_TYPE",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "feature_type",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 38930225,
+    "cachedContents" : {
+      "non_null" : "4702",
+      "largest" : "water course",
+      "null" : "0",
+      "top" : [ {
+        "item" : "lake",
+        "count" : "4387"
+      }, {
+        "item" : "water course",
+        "count" : "315"
+      } ],
+      "smallest" : "lake",
+      "count" : "4702",
+      "cardinality" : "4702"
+    },
+    "format" : { }
+  }, {
+    "id" : 545536735,
+    "name" : "LAKE_NAME",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "lake_name",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 38930226,
+    "cachedContents" : {
+      "non_null" : "326",
+      "largest" : "WET CREEK",
+      "null" : "4376",
+      "top" : [ {
+        "item" : "ELBOW RIVER",
+        "count" : "56"
+      }, {
+        "item" : "BOW RIVER",
+        "count" : "30"
+      }, {
+        "item" : "FISH CREEK",
+        "count" : "25"
+      }, {
+        "item" : "SHEPARD WETLAND",
+        "count" : "17"
+      }, {
+        "item" : "SIX MILE COULEE CREEK",
+        "count" : "16"
+      }, {
+        "item" : "PINE CREEK",
+        "count" : "15"
+      }, {
+        "item" : "FOREST LAWN CREEK",
+        "count" : "15"
+      }, {
+        "item" : "WET CREEK",
+        "count" : "14"
+      }, {
+        "item" : "12 MILE COULEE CREEK",
+        "count" : "13"
+      }, {
+        "item" : "WEST NOSE CREEK",
+        "count" : "12"
+      }, {
+        "item" : "SHEPARD DITCH",
+        "count" : "12"
+      }, {
+        "item" : "BEDDINGTON CREEK",
+        "count" : "11"
+      }, {
+        "item" : "LOTT CREEK",
+        "count" : "6"
+      }, {
+        "item" : "ROYAL OAK POND",
+        "count" : "6"
+      }, {
+        "item" : "RADIO TOWER CREEK",
+        "count" : "5"
+      }, {
+        "item" : "NOSE CREEK",
+        "count" : "4"
+      }, {
+        "item" : "PEARCE STREAM",
+        "count" : "3"
+      }, {
+        "item" : "PRIDDIS SLOUGH",
+        "count" : "3"
+      }, {
+        "item" : "CONFEDERATION CREEK",
+        "count" : "3"
+      }, {
+        "item" : "MAHOGANY LAKE",
+        "count" : "3"
+      } ],
+      "smallest" : "12 MILE COULEE CREEK",
+      "count" : "4702",
+      "cardinality" : "4702"
+    },
+    "format" : { }
+  }, {
+    "id" : 545536738,
+    "name" : "MULTIPOLYGON",
+    "dataTypeName" : "multipolygon",
+    "description" : "",
+    "fieldName" : "multipolygon",
+    "position" : 4,
+    "renderTypeName" : "multipolygon",
+    "tableColumnId" : 138890499,
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "License/Attribution" : {
+        "License URL" : "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa"
+      },
+      "Data Supplier" : {
+        "Organization" : "The City of Calgary",
+        "Business Unit" : "Information Technology"
+      },
+      "Time/Date" : {
+        "Update Frequency" : "Irregular"
+      },
+      "Geospatial Information" : {
+        "Map Projection" : "EPSG:4326 WGS84",
+        "Dataset contains geospatial information" : "Yes"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "55bi-hyk4",
+    "displayName" : "Calgary Open Data",
+    "profileImageUrlLarge" : "/api/users/55bi-hyk4/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/55bi-hyk4/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/55bi-hyk4/profile_images/TINY",
+    "screenName" : "Calgary Open Data",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "55bi-hyk4",
+    "displayName" : "Calgary Open Data",
+    "profileImageUrlLarge" : "/api/users/55bi-hyk4/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/55bi-hyk4/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/55bi-hyk4/profile_images/TINY",
+    "screenName" : "Calgary Open Data",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "water", "glenmore", "fish creek" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

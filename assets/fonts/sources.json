@@ -1,0 +1,23 @@
+[
+  {
+    "file": "assets/fonts/body.woff2",
+    "package": "@fontsource/ibm-plex-sans@5.3.0",
+    "source_file": "files/ibm-plex-sans-latin-400-normal.woff2",
+    "sha256": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e",
+    "licence": "SIL OFL1.1; docs/licenses"
+  },
+  {
+    "file": "assets/fonts/body-semibold.woff2",
+    "package": "@fontsource/ibm-plex-sans@5.3.0",
+    "source_file": "files/ibm-plex-sans-latin-600-normal.woff2",
+    "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f",
+    "licence": "SIL OFL1.1; docs/licenses"
+  },
+  {
+    "file": "assets/fonts/mono.woff2",
+    "package": "@fontsource/ibm-plex-mono@5.3.0",
+    "source_file": "files/ibm-plex-mono-latin-400-normal.woff2",
+    "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+    "licence": "SIL OFL1.1; docs/licenses"
+  }
+]

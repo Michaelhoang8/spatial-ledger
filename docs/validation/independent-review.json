@@ -1,0 +1,24 @@
+{
+  "reviewer": "event_platform peer agent",
+  "reviewed_utc": "2026-11-29",
+  "mode": "read-only source review",
+  "files": [
+    "internal/atlas/server.go",
+    "internal/atlas/map.go",
+    "scripts/acquire.py",
+    "scripts/load.py",
+    "sql/schema.sql",
+    "sql/quality.sql",
+    "docs/SPATIAL_CONTRACT.md"
+  ],
+  "conclusion": "No material new finding within the local trusted-files/profile scope.",
+  "checked": [
+    "Active-source share lock plus asset row lock serializes versioned reviews",
+    "Export count/data use repeatable-read",
+    "Read requests retain explicitly requested immutable source generations",
+    "Imports serialize and activate only after full materialization",
+    "Verified in-memory rows remove source-file hash/COPY race",
+    "List-only text filter and snapshot-wide nearby query explicitly documented"
+  ],
+  "limits": "Reviewer ran no database mutations, Go tests, full oracle or browser actions."
+}
