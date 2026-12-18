@@ -56,11 +56,7 @@ Metre calculations use EPSG:26912; original/export coordinates remain longitude/
 
 ## Role and documentation
 
-Grounded in the official [CRGL/DWB Junior GIS Developer description](https://crgl.ca/wp-content/uploads/2026/01/Junior_GIS_Developer-Jan2026.pdf): web mapping, field-data conversion/import, SQL/Python tools, data integrity and spatial troubleshooting. January 2026 is inferred only from the employer PDF path; **current vacancy status is not claimed**. This project uses PostGIS and QGIS-compatible exports, not an asserted ArcGIS deployment.
-
 - [Architecture and concurrency](docs/ARCHITECTURE.md)
 - [Source/licence and exact acquisition manifest](docs/DATA.md)
-- [Job-source verification](docs/job-source.json)
-- [Conversational interview guide](docs/INTERVIEW.md)
 
 Contains information licensed under the [Open Government Licence – City of Calgary](https://data.calgary.ca/stories/s/u45n-7awa/). Original application code: [MIT](LICENSE). Bundled typography and MapLibre licences: [third-party notices](docs/licenses).
