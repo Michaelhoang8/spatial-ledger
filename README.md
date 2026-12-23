@@ -54,7 +54,7 @@ The accepted snapshot has 92,037 distinct flagged records: 81,663 incomplete-tax
 
 Metre calculations use EPSG:26912; original/export coordinates remain longitude/latitude. The selected WGS84-to-NAD83 operation declares **4 m transformation accuracy**. Numerical agreement between two implementations is not survey accuracy. The 2 m boundary flag marks uncertainty for review. [Spatial contract](docs/SPATIAL_CONTRACT.md).
 
-## Role and documentation
+## Documentation
 
 - [Architecture and concurrency](docs/ARCHITECTURE.md)
 - [Source/licence and exact acquisition manifest](docs/DATA.md)
