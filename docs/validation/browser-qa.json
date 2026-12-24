@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-11-29T20:17:20.267214+00:00",
-  "execution": "Actual local browser CUA interactions performed by root agent; this record and the file hashes were assembled by the analytics_engineering agent. No mocked or image-generated screens.",
+  "execution": "Actual local browser interactions performed; this record and the file hashes were assembled by the analytics_engineering agent. No mocked or image-generated screens.",
   "preview": "http://127.0.0.1:8900",
   "source_snapshot": "14a66fd7503cbd95bd89ea1688beb8598660ba44ac2b61982daba86475d3fbe3",
   "viewports": {

@@ -34,7 +34,7 @@ The build contract verifies that the worker is emitted, that its exact SHA-256 m
 
 ## Actual browser review
 
-Eight [running screenshots](screenshots/manifest.json) cover the map, source record, asset review, a separate position proposal, radius query, stale-write conflict and two mobile views. Root-agent CUA review verified actual map-worker execution, locally loaded IBM Plex Sans, disabled controls during startup and a 390 px mobile document with no horizontal overflow.
+Eight [running screenshots](screenshots/manifest.json) cover the map, source record, asset review, a separate position proposal, radius query, stale-write conflict and two mobile views. Browser review verified actual map-worker execution, locally loaded IBM Plex Sans, disabled controls during startup and a 390 px mobile document with no horizontal overflow.
 
 The [downloaded radius GeoJSON](validation/browser-radius.geojson) contains exactly the eight displayed assets, in the same order, with explicit 100 m/EPSG:26912 query scope. Two accepted local reviews remain after a separate browser's stale revision is rejected. Proposed coordinates are clearly labelled workflow-test fixtures; the source point remains unchanged. [Actions, resolved browser findings and source bindings](validation/browser-qa.json).
 

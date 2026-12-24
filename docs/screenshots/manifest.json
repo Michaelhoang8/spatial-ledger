@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-11-29T20:17:20.267214+00:00",
-  "capture_method": "Actual root-agent CUA screenshots of the running local application; JPEG bytes preserved as captured.",
+  "capture_method": "Actual browser screenshots of the running local application; JPEG bytes preserved as captured.",
   "browser_evidence": "../validation/browser-qa.json",
   "source_snapshot": "14a66fd7503cbd95bd89ea1688beb8598660ba44ac2b61982daba86475d3fbe3",
   "files": [
