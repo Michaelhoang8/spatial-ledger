@@ -1,5 +1,31 @@
 # Spatial Ledger
 
+Two tools for looking after what a city owns. One works out which water mains to replace first. The other checks 580,938 records of Calgary’s public trees.
+
+## Which pipe breaks next?
+
+<p align="center"><img src="docs/screenshots/water-mains.webp" alt="A map of Kitchener’s water mains. Pipes chosen for replacement turn white, then fifteen years of breaks appear, and choosing by break history prevents far more than choosing the oldest pipes" width="100%"></p>
+
+Kitchener, Ontario has 938 km of water main and can only dig up a little at a time. **Download the repo and open [`mains/index.html`](mains/index.html) in a browser.** Nothing to install. Go back to 2010, choose which pipes to replace, then fast-forward and see what bursts.
+
+- **Oldest first is a poor plan.** Replacing the oldest 5% of pipe in 2010 would have prevented **9%** of the breaks up to 2025. Choosing by past breaks and the kind of pipe prevents **27%**.
+- **Older isn’t worse.** Cast iron from the 1960s breaks about three times as often as cast iron from the 1920s.
+- **Saved repairs rarely pay for a new pipe.** Even the worst 5% breaks about once every two years per kilometre, so replacement usually needs another reason, like flooding or a road that’s being rebuilt anyway.
+
+<details>
+<summary>How it works, and its limits</summary>
+
+- [`mains/renew.js`](mains/renew.js) ranks pipes using only what was known at the time. A short pipe with one break is judged mostly by its kind, and a long pipe with many breaks mostly by itself. How far to lean was settled on 2002 to 2005, before any of the years used for scoring.
+- Most of the gain comes from simply counting past breaks (25%). Adding the kind of pipe helps a little at larger budgets, and counting alone does slightly better at the smallest ones.
+- With perfect hindsight, the same length of pipe would have prevented 65%.
+- `tests/test_mains.py` repeats every rule at every budget in Python, separately from the JavaScript behind the page. Rebuild with `node mains/build.mjs`.
+- The city’s list holds only pipes in the ground today. Another 508 breaks belong to pipes that are gone, and 311 happened before the current pipe was laid, so neither group is counted. That hides some of the worst old pipe. “Prevented” assumes the new pipe holds.
+- Data: water mains and water main breaks. Contains information licensed under the [Open Government Licence – The Corporation of the City of Kitchener](https://www.kitchener.ca/en/council-and-city-administration/open-data-licence.aspx). The September 2026 copy came through [js3lliott/water-main-break-prediction-KW](https://github.com/js3lliott/water-main-break-prediction-KW), which studies the same network in more depth and also found that age is the wrong way to rank it. Pipe shapes are simplified for drawing. Font: Gabarito, SIL Open Font License.
+
+</details>
+
+## Tree records
+
 A municipal asset review workbench using **580,938 real Calgary public-tree inventory records**, actual PostGIS spatial queries and a dark, locally rendered map. Inspect community mismatches, compare original records with geometry, review nearby assets and retain versioned local annotations without changing the publisher’s data.
 
 ![Running Calgary inventory map](docs/screenshots/map-overview.jpg)

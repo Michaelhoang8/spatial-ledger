@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: '22'
       - run: python -m unittest discover -s tests -p test_spatial.py -v
+      - run: python -m unittest discover -s tests -p test_mains.py -v
       - run: npm run check
   postgis:
     runs-on: ubuntu-24.04

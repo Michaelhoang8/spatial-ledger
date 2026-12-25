@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which pipe breaks next?</title>
+<style>
+@font-face{font-family:Iron;src:url(data:font/woff2;base64,@@FONT@@) format("woff2");font-weight:400 900}
+:root{--rust:#ff7336;--deep:#f25c1b;--black:#17110d;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--rust);color:var(--black);font:480 1.16rem/1.5 Iron,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:clamp(18px,4vw,56px)}
+h1,h2{font-weight:900;margin:0;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(3.7rem,12.4vw,11rem);line-height:.82}
+h2{font-size:clamp(2.4rem,6vw,4.8rem);line-height:.92}
+p{max-width:60ch;margin:1rem 0;text-wrap:pretty}
+.lead{font-size:1.36rem;max-width:50ch;font-weight:560}
+section{padding-top:clamp(56px,8vw,110px)}
+.desk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:clamp(20px,3.4vw,52px);margin-top:26px;align-items:start}
+canvas{display:block;width:100%}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:800;padding:0;margin-bottom:9px;font-size:1.22rem}
+.set{display:flex;flex-wrap:wrap;gap:8px}
+button{font:750 1.08rem/1.15 Iron,sans-serif;min-height:50px;padding:12px 19px;border:0;border-radius:99px;background:rgba(23,17,13,.14);color:var(--black);cursor:pointer}
+button:hover{background:rgba(23,17,13,.28)}
+button[aria-pressed=true],button.go{background:var(--black);color:#fff}
+button.go:hover{background:#4a2512}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+input[type=range]{width:100%;height:36px;accent-color:var(--black);margin:0}
+.big{display:flex;align-items:end;gap:16px;margin:24px 0 4px}
+.big b{font-size:clamp(4.4rem,9vw,7.6rem);line-height:.78;font-weight:900;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.big span{line-height:1.2;font-weight:650;max-width:15ch}
+.race{margin-top:22px}
+.race div{display:grid;grid-template-columns:9.6rem 1fr 3.2rem;gap:10px;align-items:center;margin:8px 0;font-weight:600}
+.race i{display:block;height:20px;background:rgba(23,17,13,.34);border-radius:99px}
+.race .on i{background:#fff}
+.race output{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;list-style:none;padding:0;margin:12px 0 0;font-weight:600}
+.key li::before{content:"";display:inline-block;margin-right:9px;vertical-align:middle}
+.key .p::before{width:28px;height:7px;background:#fff;border-radius:9px}
+.key .x::before{width:13px;height:13px;border-radius:50%;background:var(--black)}
+.key .s::before{width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--black)}
+footer{margin-top:clamp(56px,8vw,110px);padding-top:18px;border-top:6px solid var(--black);font-size:1.03rem}
+a{color:inherit}
+@media(max-width:900px){.desk{grid-template-columns:1fr}}
+</style>
+<main>
+<h1>Which pipe breaks next?</h1>
+<p class="lead">Under Kitchener, Ontario there are 938 km of water main. The city can only dig up a little each year. Pick the wrong pipes and the others burst.</p>
+
+<section aria-labelledby="a">
+<h2 id="a">Spend the money, then wait</h2>
+<div class="desk">
+<div>
+<canvas id="map" role="img" aria-label="Map of Kitchener's water mains"></canvas>
+<ul class="key"><li class="p">Pipe you replaced</li><li class="s">Break you prevented</li><li class="x">Break you didn’t prevent</li></ul>
+</div>
+<div>
+<fieldset><legend>You are in</legend><div class="set" id="years"></div></fieldset>
+<fieldset><legend>Replace <span id="km"></span> of pipe</legend><input id="share" type="range" min="1" max="10" value="5" aria-label="Share of the network to replace"></fieldset>
+<fieldset><legend>Choose pipes by</legend><div class="set" id="rules"></div></fieldset>
+<button class="go" id="play">Fast-forward to 2025</button>
+<div class="big" aria-live="polite"><b id="pct"></b><span id="what"></span></div>
+<div class="race" id="race"></div>
+<p id="say"></p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="b">
+<h2 id="b">Older isn’t worse</h2>
+<p>Each jet shows breaks per 100 km of that pipe in a year. Iron from the 1960s breaks about three times as often as iron from the 1920s, partly because later pipe was generally made with thinner walls. Only 5 km of the 1920s pipe is left, so treat its number as rough.</p>
+<canvas id="jets" role="img"></canvas>
+</section>
+
+<section aria-labelledby="c">
+<h2 id="c">Does replacing it ever pay?</h2>
+<p>Set how many breaks you could fix for the price of one new kilometre of pipe. The bars show how long each kind of pipe would take to pay that back in repairs avoided.</p>
+<label for="worth" style="font-weight:750">One new kilometre costs as much as fixing <span id="wv"></span> breaks</label>
+<input id="worth" type="range" min="10" max="400" step="10" value="150">
+<div class="race" id="pay"></div>
+<p id="paysay"></p>
+</section>
+
+<footer>
+<p>Contains information licensed under the <a href="https://www.kitchener.ca/en/council-and-city-administration/open-data-licence.aspx">Open Government Licence – The Corporation of the City of Kitchener</a>. The city’s list holds only pipes in the ground today, so breaks on pipes already dug up and thrown away are missing. That hides some of the worst old pipe. “Prevented” assumes the new pipe holds.</p>
+</footer>
+</main>
+<script type="text/plain" id="pipes">@@PIPES@@</script>
+<script type="text/plain" id="breaks">@@BREAKS@@</script>
+<script type="module">
+const D=@@DATA@@;
+@@CODE@@
+</script>
+</html>
