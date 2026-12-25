@@ -216,8 +216,8 @@ if __name__ == "__main__":
         or ROOT / "sources" / (ROOT / "sources/current.txt").read_text().strip()
     )
     result = load(folder, args.dsn)
-    (ROOT / "docs/validation").mkdir(parents=True, exist_ok=True)
-    (ROOT / "docs/validation/import.json").write_text(
+    (ROOT / "runtime").mkdir(parents=True, exist_ok=True)
+    (ROOT / "runtime/import.json").write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     print(json.dumps(result, indent=2))

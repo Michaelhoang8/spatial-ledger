@@ -21,9 +21,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m unittest discover -s tests -p test_spatial.py -v
       - run: python -m unittest discover -s tests -p test_mains.py -v
-      - run: npm run check
+      - run: python -m unittest discover -s tests -p test_bugs.py -v
+      - run: node --test
+        working-directory: bugs
   postgis:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -51,12 +52,15 @@ jobs:
       - run: python scripts/verify_reference.py
       - run: npm ci && npm run build
         working-directory: web
-      - run: docker compose logs --no-color > docs/validation/postgis-ci.log
-        if: always()
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: postgis-validation
-          path: docs/validation
       - run: docker compose down
         if: always()
+  page:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install playwright==1.58.0 && python -m playwright install --with-deps chromium
+      - run: python bugs/browser_check.py

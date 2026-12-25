@@ -12,3 +12,4 @@ web/dist/
 sources/.acquire-*/
 sources/current.tmp
 *.exe
+runtime/

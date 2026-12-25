@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
@@ -17,11 +17,6 @@ assert(
   readFileSync(`dist/assets/${entry}`, 'utf8').includes(`/assets/${workers[0]}`),
   'Entry must explicitly reference the emitted worker',
 );
-const fonts = files.filter((file) => /ibm-plex-.+\.woff2$/.test(file));
-assert.equal(fonts.length, 4, 'Bundle all three Sans weights and Mono locally');
-mkdirSync('../docs/validation', { recursive: true });
-writeFileSync(
-  '../docs/validation/web-build.json',
-  `${JSON.stringify({ passed: true, worker: { file: workers[0], bytes: worker.length, sha256: sha(worker) }, entry, fonts: fonts.map((file) => ({ file, sha256: sha(readFileSync(`dist/assets/${file}`)) })) }, null, 2)}\n`,
-);
+const fonts = files.filter((file) => /(creepster|jost)-.+\.woff2$/.test(file));
+assert.equal(fonts.length, 3, 'The lettering is bundled, not fetched');
 console.log('Built module-worker and local-font contracts passed.');

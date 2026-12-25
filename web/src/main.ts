@@ -1,7 +1,6 @@
-import '@fontsource/ibm-plex-sans/latin-400.css';
-import '@fontsource/ibm-plex-sans/latin-500.css';
-import '@fontsource/ibm-plex-sans/latin-600.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/creepster/latin-400.css';
+import '@fontsource/jost/latin-500.css';
+import '@fontsource/jost/latin-700.css';
 import * as maplibregl from 'maplibre-gl';
 import workerURL from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { type GeoJSONSource, type Map as GLMap } from 'maplibre-gl';
@@ -50,35 +49,32 @@ type Meta = {
 };
 type Queue = { total: number; items: Asset[] };
 const flags: [number, string, string][] = [
-  [
-    4,
-    'Community mismatch',
-    'The recorded community is not among the polygons covering this point.',
-  ],
+  [4, 'Wrong neighbourhood', 'The list says one neighbourhood and the map says another.'],
   [
     64,
-    'Near a boundary',
-    'Within 2 projected metres of a covering community boundary. Source and transformation uncertainty matter.',
+    'Right on the edge',
+    'It’s within 2 metres of a neighbourhood line, so either answer could be right.',
   ],
   [
     32,
-    'Shared coordinates',
-    'Multiple inventory assets have identical source coordinates. This can be legitimate.',
+    'Two in one spot',
+    'Another record has exactly the same location. That can be fine, like a tree and its stump.',
   ],
-  [
-    2,
-    'DBH not recorded',
-    'TREE asset with missing or non-positive diameter. Newly planted trees may have no measurement.',
-  ],
-  [1, 'Taxonomy incomplete', 'TREE asset with missing genus or species.'],
-  [8, 'Outside communities', 'No published community polygon covers this point.'],
-  [16, 'Overlapping communities', 'More than one published community polygon covers this point.'],
+  [2, 'Never measured', 'There’s no trunk size. New trees often don’t have one yet.'],
+  [1, 'Kind not known', 'The list doesn’t say exactly what kind of tree it is.'],
+  [8, 'Not in any neighbourhood', 'It’s outside every neighbourhood on the city’s map.'],
+  [16, 'In two neighbourhoods', 'Two neighbourhoods overlap here.'],
 ];
 const escape = (s: unknown) =>
   String(s ?? '').replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!,
   );
+const place = (code: string) =>
+  meta.communities
+    .find((c) => c.id === code)
+    ?.name.toLowerCase()
+    .replace(/(^|[\s/-])\w/g, (m) => m.toUpperCase()) ?? code;
 const number = (v: number) => v.toLocaleString('en-CA');
 const $ = <T extends HTMLElement = HTMLInputElement>(q: string) => document.querySelector<T>(q)!;
 let meta: Meta;
@@ -97,27 +93,27 @@ let sourceOpen = false;
 let communityLabels: maplibregl.Marker[] = [];
 
 $('#app').innerHTML = `
-<header class="topbar"><a class="brand" href="/" aria-label="Spatial Ledger home"><span class="brand-mark" aria-hidden="true">◉</span>Spatial Ledger</a><span class="project-name">Calgary / Public trees</span><div class="top-actions"><button id="layers-button" aria-expanded="false">Map layers</button><button id="export-button">Export GeoJSON</button><button id="about-button" aria-label="Source and method">Source & method</button></div><button id="mobile-list" class="mobile-control">Review list</button></header>
-<main><section id="map" aria-label="Calgary asset map"></section>
-<aside class="queue-panel" aria-label="Asset review queue"><div class="queue-heading"><div><span class="eyebrow">INVENTORY REVIEW</span><h1>Public trees</h1></div><span class="dataset-count" id="dataset-count">…</span></div>
-<div class="filters"><label for="community">Community</label><select id="community"><option value="">All Calgary communities</option></select><label for="flag">Review candidates</label><select id="flag"><option value="-1">All flagged assets</option><option value="0">All inventory assets</option>${flags.map(([bit, title]) => `<option value="${bit}">${title}</option>`).join('')}</select><div class="search"><input id="search" type="search" maxlength="80" placeholder="Asset ID or species" aria-label="Search asset ID or species"><button id="search-button" aria-label="Search inventory">Search</button></div></div>
-<div class="list-summary"><span id="list-summary">Loading source…</span><button id="reset-nearby" hidden>Clear radius</button></div><div id="asset-list" class="asset-list" aria-live="polite"></div><button id="more" class="more" hidden>Load next 60 assets</button><div class="queue-note">Flags identify records to review. They do not assess tree health or safety.</div></aside>
+<header class="topbar"><a class="brand" href="/" aria-label="Start again">Tree records</a><div class="top-actions"><button id="layers-button" aria-expanded="false">What’s on the map</button><button id="export-button">Download this list</button><button id="about-button" aria-label="About the data">About the data</button></div><button id="mobile-list" class="mobile-control">Show the list</button></header>
+<main><section id="map" aria-label="Map of public trees"></section>
+<aside class="queue-panel" aria-label="List of trees"><div class="queue-heading"><div><h1>Which records look wrong?</h1></div><span class="dataset-count" id="dataset-count">…</span></div>
+<div class="filters"><label for="community">Neighbourhood</label><select id="community"><option value="">All of them</option></select><label for="flag">What’s wrong</label><select id="flag"><option value="-1">Anything odd</option><option value="0">Show every tree</option>${flags.map(([bit, title]) => `<option value="${bit}">${title}</option>`).join('')}</select><div class="search"><input id="search" type="search" maxlength="80" placeholder="Oak, spruce…" aria-label="Search by kind of tree or number"><button id="search-button" aria-label="Search">Search</button></div></div>
+<div class="list-summary"><span id="list-summary">Loading…</span><button id="reset-nearby" hidden>Back to the list</button></div><div id="asset-list" class="asset-list" aria-live="polite"></div><button id="more" class="more" hidden>Show 60 more</button><div class="queue-note">This is about the records. It says nothing about whether a tree is healthy or safe.</div></aside>
 <div id="notice" class="notice" role="status" hidden></div>
-<div class="map-caption"><span class="map-caption-line">CITY OF CALGARY</span><span id="map-mode">Individual assets · zoom 14+</span></div>
-<div class="map-legend"><span><i class="dot ordinary"></i>Inventory</span><span><i class="dot flagged"></i>Review candidate</span><span><i class="line"></i>Community</span></div>
-<div id="layers" class="floating-panel" hidden><h2>Map layers</h2>${[
-  ['assets', 'Public tree inventory'],
-  ['communities', 'Community boundaries'],
+<div class="map-caption"><span class="map-caption-line">City of Calgary</span><span id="map-mode">Each dot is a tree</span></div>
+<div class="map-legend"><span><i class="dot ordinary"></i>Looks fine</span><span><i class="dot flagged"></i>Worth a look</span><span><i class="line"></i>Neighbourhood</span></div>
+<div id="layers" class="floating-panel" hidden><h2>What’s on the map</h2>${[
+  ['assets', 'Trees'],
+  ['communities', 'Neighbourhood lines'],
   ['roads', 'Major roads'],
-  ['water', 'Rivers & water'],
+  ['water', 'Rivers and lakes'],
 ]
   .map(
     ([key, title]) => `<label><input type="checkbox" data-layer="${key}" checked>${title}</label>`,
   )
-  .join('')}<p>All cartography is served locally from frozen City of Calgary data.</p></div>
-<aside id="detail" class="detail-panel" aria-label="Selected asset" hidden></aside>
-<dialog id="source-dialog"><div class="dialog-top"><h2 id="dialog-title">Source & method</h2><button id="close-dialog" aria-label="Close dialog">Close</button></div><div id="dialog-body"></div></dialog>
-</main><footer><span><i class="status-light"></i>Local PostGIS workspace</span><span id="source-date">Validating snapshot…</span><span>EPSG:4326 / analysis EPSG:26912</span></footer>`;
+  .join('')}</div>
+<aside id="detail" class="detail-panel" aria-label="Chosen tree" hidden></aside>
+<dialog id="source-dialog"><div class="dialog-top"><h2 id="dialog-title">About the data</h2><button id="close-dialog" aria-label="Close dialog">Close</button></div><div id="dialog-body"></div></dialog>
+</main><footer><span id="source-date">Loading…</span><span>Runs on this computer only</span></footer>`;
 
 function notice(message: string, error = false) {
   const el = $('#notice');
@@ -160,7 +156,7 @@ async function queue(append = false) {
   listAbort?.abort();
   listAbort = new AbortController();
   const signal = listAbort.signal;
-  $('#list-summary').textContent = 'Querying inventory…';
+  $('#list-summary').textContent = 'Looking…';
   try {
     const p = params();
     if (append) p.set('after', nextAfter);
@@ -169,12 +165,12 @@ async function queue(append = false) {
     nearbyMode = false;
     completedExport = new URLSearchParams(p);
     completedExport.delete('after');
-    $('#export-button').textContent = 'Export GeoJSON';
+    $('#export-button').textContent = 'Download this list';
     $('#export-button').disabled = false;
     $('#reset-nearby').hidden = true;
     currentItems = append ? [...currentItems, ...data.items] : data.items;
     nextAfter = data.items.at(-1)?.id ?? '';
-    $('#list-summary').textContent = `${number(data.total)} matches`;
+    $('#list-summary').textContent = `${number(data.total)} records`;
     $('#more').hidden = currentItems.length >= data.total || data.items.length === 0;
     renderList();
   } catch (e) {
@@ -186,10 +182,10 @@ function renderList() {
     ? currentItems
         .map(
           (a) =>
-            `<button class="asset-row ${selected?.id === a.id ? 'selected' : ''}" data-asset="${escape(a.id)}"><span class="asset-dot ${a.flags ? 'flagged' : ''}"></span><span class="asset-copy"><strong>${escape(a.name || a.type)}</strong><span>${escape(a.id)} <b>·</b> ${escape(a.community || 'No community')}${a.distance_m === undefined ? '' : ` <b>·</b> ${a.distance_m.toFixed(1)} m`}</span></span><span class="review-state ${a.status}">${a.status === 'checked' ? 'Checked' : a.status === 'follow_up' ? 'Follow-up' : flags.filter(([bit]) => a.flags & bit).length || '—'}</span></button>`,
+            `<button class="asset-row ${selected?.id === a.id ? 'selected' : ''}" data-asset="${escape(a.id)}"><span class="asset-dot ${a.flags ? 'flagged' : ''}"></span><span class="asset-copy"><strong>${escape(a.name || a.type)}</strong><span>${escape(a.id)}, ${escape(a.community ? place(a.community) : 'nowhere')}${a.distance_m === undefined ? '' : `, ${a.distance_m.toFixed(1)} m away`}</span></span><span class="review-state ${a.status}">${a.status === 'checked' ? 'Checked' : a.status === 'follow_up' ? 'Go back' : ''}</span></button>`,
         )
         .join('')
-    : '<p class="empty">No assets match these filters.</p>';
+    : '<p class="empty">Nothing matches. Try another kind or neighbourhood.</p>';
   document
     .querySelectorAll<HTMLButtonElement>('[data-asset]')
     .forEach((button) => (button.onclick = () => selectAsset(button.dataset.asset!)));
@@ -256,8 +252,8 @@ function renderDetail() {
   const history = a.history ?? [];
   const latest = history[0];
   $('#detail').innerHTML =
-    `<div class="detail-top"><span class="eyebrow">ASSET ${escape(a.id)}</span><button id="close-detail" aria-label="Close selected asset">Close</button></div><h2>${escape(a.name || a.type)}</h2><div class="asset-subtitle">${escape(a.type)} <b>·</b> ${escape(a.community)} <b>·</b> Revision ${a.version}</div>
-  <div class="detail-tabs"><button id="review-tab" class="active">Review</button><button id="source-tab">Source record</button></div>
+    `<div class="detail-top"><span class="eyebrow">Record ${escape(a.id)}</span><button id="close-detail" aria-label="Close this tree">Close</button></div><h2>${escape(a.name || a.type)}</h2><div class="asset-subtitle">${escape(a.type[0] + a.type.slice(1).toLowerCase())} in ${escape(place(a.community))}</div>
+  <div class="detail-tabs"><button id="review-tab" class="active">What’s odd</button><button id="source-tab">The raw record</button></div>
   <section id="review-content"><div class="flag-list">${
     flags
       .filter(([bit]) => a.flags & bit)
@@ -265,14 +261,14 @@ function renderDetail() {
         ([, title, description]) =>
           `<div class="flag-item"><i></i><div><strong>${title}</strong><p>${description}</p></div></div>`,
       )
-      .join('') || '<p class="empty">No configured review flags.</p>'
+      .join('') || '<p class="empty">Nothing looks wrong with this one.</p>'
   }</div>
-  <dl class="facts"><div><dt>Recorded community</dt><dd>${escape(a.community || 'Not recorded')}</dd></div><div><dt>Point-in-polygon</dt><dd>${escape(a.covered_by?.join(', ') || 'No coverage')}</dd></div><div><dt>Boundary distance</dt><dd>${a.boundary_m == null ? 'Not available' : `${a.boundary_m.toFixed(2)} m`}</dd></div><div><dt>DBH</dt><dd>${escape(a.source?.dbh_cm ?? 'Not recorded')}${a.source?.dbh_cm ? ' cm' : ''}</dd></div><div><dt>Coordinate occurrences</dt><dd>${a.duplicates}</dd></div></dl>
-  <div class="nearby-control"><select id="radius" aria-label="Nearby radius"><option value="50">50 m radius</option><option value="100" selected>100 m radius</option><option value="250">250 m radius</option></select><button id="nearby">Inspect nearby</button></div>
-  <form id="review-form"><h3>Local review</h3><label for="status">Disposition</label><select id="status"><option value="open">Open</option><option value="checked">Checked</option><option value="follow_up">Needs follow-up</option></select><label for="note">Review note</label><textarea id="note" maxlength="2000" rows="3" required placeholder="Record what you checked and any uncertainty.">${escape(latest?.note ?? '')}</textarea>
-  <details><summary>Propose a position correction</summary><p class="small">Within 100 m of the source. Original coordinates stay unchanged.</p><div class="coordinate-inputs"><label>Longitude<input id="proposed-lon" type="number" step="any" min="-115" max="-113"></label><label>Latitude<input id="proposed-lat" type="number" step="any" min="50" max="52"></label></div><button id="place" type="button">Choose on map</button><button id="clear-position" type="button">Clear proposal</button></details><button type="submit" id="save-review" class="primary">Save review</button><p class="local-only">Saved only in this local workspace. Not sent to the City.</p></form>
-  <section class="history"><h3>Review history <span>${history.length}</span></h3>${history.map((r) => `<article><div><strong>Revision ${r.version} · ${escape(r.status.replace('_', ' '))}</strong><time>${new Date(r.created_at).toLocaleString('en-CA')}</time></div><p>${escape(r.note)}</p>${r.proposed_lon == null ? '' : `<p class="small">Proposed: ${r.proposed_lon.toFixed(7)}, ${r.proposed_lat!.toFixed(7)}</p>`}</article>`).join('') || '<p class="small">No local reviews yet.</p>'}</section></section>
-  <section id="source-content" hidden><p class="small">Selected public fields from the frozen publisher response. Identifier: <strong>WAM ID</strong>. The short tree asset code is not unique.</p><pre>${escape(JSON.stringify(a.source, null, 2))}</pre><p class="small">Canonical selected-row SHA-256</p><code class="hash">${a.source_sha256}</code><p class="small">Longitude / latitude in EPSG:4326. Analysis: NAD83 / UTM zone 12N. Boundary precision is not survey accuracy.</p></section>`;
+  <dl class="facts"><div><dt>The list says</dt><dd>${escape(a.community ? place(a.community) : 'Nothing')}</dd></div><div><dt>The map says</dt><dd>${escape(a.covered_by?.map(place).join(', ') || 'Nowhere')}</dd></div><div><dt>Distance to the line</dt><dd>${a.boundary_m == null ? 'Not known' : `${a.boundary_m < 10 ? a.boundary_m.toFixed(1) : number(Math.round(a.boundary_m))} m`}</dd></div><div><dt>Trunk width</dt><dd>${escape(a.source?.dbh_cm ?? 'Not measured')}${a.source?.dbh_cm ? ' cm' : ''}</dd></div><div><dt>Records in this spot</dt><dd>${a.duplicates}</dd></div></dl>
+  <div class="nearby-control"><select id="radius" aria-label="How far to look"><option value="50">Within 50 m</option><option value="100" selected>Within 100 m</option><option value="250">2Within 50 m</option></select><button id="nearby">Show its neighbours</button></div>
+  <form id="review-form"><h3>Your notes</h3><label for="status">Did you check it?</label><select id="status"><option value="open">Not yet</option><option value="checked">Yes, it’s fine</option><option value="follow_up">Someone should go back</option></select><label for="note">What did you find?</label><textarea id="note" maxlength="2000" rows="3" required placeholder="">${escape(latest?.note ?? '')}</textarea>
+  <details><summary>It’s in the wrong place</summary><p class="small">Suggest a better spot, up to 100 metres away. The city’s own location is kept too.</p><div class="coordinate-inputs"><label>Longitude<input id="proposed-lon" type="number" step="any" min="-115" max="-113"></label><label>Latitude<input id="proposed-lat" type="number" step="any" min="50" max="52"></label></div><button id="place" type="button">Pick it on the map</button><button id="clear-position" type="button">Never mind</button></details><button type="submit" id="save-review" class="primary">Save</button><p class="local-only">Saved on this computer. The city never sees it.</p></form>
+  <section class="history"><h3>Earlier notes</h3>${history.map((r) => `<article><div><strong>${r.status === 'checked' ? 'It’s fine' : r.status === 'follow_up' ? 'Go back' : 'Not checked'}</strong><time>${new Date(r.created_at).toLocaleString('en-CA')}</time></div><p>${escape(r.note)}</p>${r.proposed_lon == null ? '' : `<p class="small">Better spot: ${r.proposed_lon.toFixed(7)}, ${r.proposed_lat!.toFixed(7)}</p>`}</article>`).join('') || '<p class="small">None yet.</p>'}</section></section>
+  <section id="source-content" hidden><p class="small">This is exactly what the city published.</p><pre>${escape(JSON.stringify(a.source, null, 2))}</pre><p class="small">Fingerprint of this record</p><code class="hash">${a.source_sha256}</code></section>`;
   $('#status').value = latest?.status ?? 'open';
   if (latest?.proposed_lon != null) {
     $('#proposed-lon').value = String(latest.proposed_lon);
@@ -300,7 +296,7 @@ function renderDetail() {
   $('#nearby').onclick = nearby;
   $('#place').onclick = () => {
     placing = true;
-    notice('Click the map to propose a position. The source point stays unchanged.');
+    notice('Tap the map where the tree really is.');
   };
   $('#clear-position').onclick = () => {
     $('#proposed-lon').value = '';
@@ -344,7 +340,7 @@ async function saveReview(event: SubmitEvent) {
         proposed_lat: lat ? +lat : null,
       }),
     });
-    notice(`Review saved for ${asset.id}. Source geometry preserved.`);
+    notice(`Saved.`);
     if (epoch === detailEpoch) await selectAsset(asset.id, false);
     if (!nearbyMode) await queue();
   } catch (e) {
@@ -374,23 +370,22 @@ async function nearby() {
       lat: String(lat),
       radius,
     });
-    $('#export-button').textContent = 'Export radius GeoJSON';
+    $('#export-button').textContent = 'Download these';
     currentItems = data.items;
     $('#list-summary').textContent =
-      `${number(data.total)} within ${radius} m${data.total > 200 ? ' · nearest 200 shown' : ''}`;
+      `${number(data.total)} within ${radius} m${data.total > 200 ? ', showing the nearest 200' : ''}`;
     $('#more').hidden = true;
     $('#reset-nearby').hidden = false;
     renderList();
-    notice('Radius membership uses projected source coordinates, regardless of the queue filters.');
   } catch (e) {
     failed(e);
   }
 }
 
 function showAbout() {
-  $('#dialog-title').textContent = 'Source & method';
+  $('#dialog-title').textContent = 'About the data';
   $('#dialog-body').innerHTML =
-    `<dl class="facts"><div><dt>Snapshot</dt><dd>${meta.snapshot.slice(0, 16)}</dd></div><div><dt>Inventory</dt><dd>${number(meta.report.rows)} public assets</dd></div><div><dt>Mapped / quarantine</dt><dd>${number(meta.report.mapped)} / ${meta.report.quarantined}</dd></div><div><dt>Flagged records</dt><dd>${number(meta.report.flagged)}</dd></div></dl><h3>Review criteria</h3>${flags.map(([bit, title, desc]) => `<p><strong>${escape(title)} · ${number(meta.report.flags[String(bit)] ?? 0)}</strong><br>${desc}</p>`).join('')}<h3>Geometry contract</h3><p>PostGIS covers tests retain all matching polygons, including exact boundaries. Metre queries use EPSG:26912 (NAD83 / UTM zone 12N); the WGS84-to-NAD83 transformation uses the installed PROJ pipeline. These are inventory checks, not cadastral or survey measurements.</p><p>At zoom levels below 14, dots aggregate assets into a projected display grid. They are not individual tree locations. Filters apply before grouping; names and text search affect the list only.</p><p>Source layers are independently published snapshots; different update dates can explain apparent mismatches. Repeated coordinates and absent diameters can be legitimate.</p><p><a href="https://data.calgary.ca/Environment/Public-Trees/tfs4-3wwa" target="_blank" rel="noreferrer">City of Calgary Public Trees</a> · <a href="https://data.calgary.ca/stories/s/u45n-7awa/" target="_blank" rel="noreferrer">Open Government Licence – City of Calgary</a></p><p>${escape(meta.manifest.attribution)}</p>`;
+    `<dl class="facts"><div><dt>Copied from the city</dt><dd>${new Date(meta.manifest.retrieved_utc).toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric' })}</dd></div><div><dt>Trees, stumps and shrubs</dt><dd>${number(meta.report.rows)}</dd></div><div><dt>With something odd</dt><dd>${number(meta.report.flagged)}</dd></div></dl><h3>What counts as odd</h3>${flags.map(([bit, title, desc]) => `<p><strong>${escape(title)}: ${number(meta.report.flags[String(bit)] ?? 0)}</strong><br>${desc}</p>`).join('')}<h3>Worth knowing</h3><p>The city updates its tree list and its map on different days, which explains some of the mismatches. When you zoom out, nearby trees are drawn as one dot.</p><p><a href="https://data.calgary.ca/Environment/Public-Trees/tfs4-3wwa" target="_blank" rel="noreferrer">City of Calgary Public Trees</a>, <a href="https://data.calgary.ca/stories/s/u45n-7awa/" target="_blank" rel="noreferrer">Open Government Licence – City of Calgary</a></p><p>${escape(meta.manifest.attribution)}</p>`;
   $<HTMLDialogElement>('#source-dialog').showModal();
 }
 async function exportGeoJSON() {
@@ -413,7 +408,7 @@ async function exportGeoJSON() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     notice(
-      `${number(data.features.length)} ${isRadius ? 'radius' : 'queue'} records exported with original geometry and separate review properties.`,
+      `${number(data.features.length)} records downloaded. The file opens in map software like QGIS.`,
     );
   } catch (e) {
     failed(e);
@@ -442,7 +437,7 @@ function startMap() {
     style: {
       version: 8,
       sources: {},
-      layers: [{ id: 'paper', type: 'background', paint: { 'background-color': '#12252b' } }],
+      layers: [{ id: 'paper', type: 'background', paint: { 'background-color': '#f6f2ff' } }],
     },
   });
   map.addControl(
@@ -453,7 +448,7 @@ function startMap() {
   map.addControl(
     new maplibregl.AttributionControl({
       compact: true,
-      customAttribution: '© City of Calgary · OGL Calgary',
+      customAttribution: 'City of Calgary',
     }),
     'bottom-right',
   );
@@ -465,21 +460,21 @@ function startMap() {
       type: 'fill',
       source: 'communities',
       'source-layer': 'communities',
-      paint: { 'fill-color': '#162e32', 'fill-opacity': 0.5 },
+      paint: { 'fill-color': '#ffffff', 'fill-opacity': 0.5 },
     });
     map.addLayer({
       id: 'water-fill',
       type: 'fill',
       source: 'water',
       'source-layer': 'water',
-      paint: { 'fill-color': '#285b62', 'fill-opacity': 0.95 },
+      paint: { 'fill-color': '#a9d4ff', 'fill-opacity': 0.95 },
     });
     map.addLayer({
       id: 'water-outline',
       type: 'line',
       source: 'water',
       'source-layer': 'water',
-      paint: { 'line-color': '#3e7175', 'line-width': 0.7 },
+      paint: { 'line-color': '#7fb8f0', 'line-width': 0.7 },
     });
     map.addLayer({
       id: 'road-casing',
@@ -487,7 +482,7 @@ function startMap() {
       source: 'roads',
       'source-layer': 'roads',
       paint: {
-        'line-color': '#46605d',
+        'line-color': '#cdbdf2',
         'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 16, 7],
       },
     });
@@ -497,7 +492,7 @@ function startMap() {
       source: 'roads',
       'source-layer': 'roads',
       paint: {
-        'line-color': '#273f40',
+        'line-color': '#ffffff',
         'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1, 16, 4],
       },
     });
@@ -507,7 +502,7 @@ function startMap() {
       source: 'communities',
       'source-layer': 'communities',
       paint: {
-        'line-color': '#8aa393',
+        'line-color': '#5a2a9e',
         'line-width': 1,
         'line-dasharray': [4, 3],
         'line-opacity': 0.65,
@@ -526,12 +521,12 @@ function startMap() {
             ['>', ['coalesce', ['get', 'flags'], 0], 0],
             ['>', ['coalesce', ['get', 'flagged'], 0], 0],
           ],
-          '#e0a06c',
-          '#8fae78',
+          '#ff7a1a',
+          '#2f9e44',
         ],
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 13, 4, 16, 5.5, 19, 8],
         'circle-opacity': 0.82,
-        'circle-stroke-color': '#162b2d',
+        'circle-stroke-color': '#ffffff',
         'circle-stroke-width': 1,
       },
     });
@@ -544,7 +539,7 @@ function startMap() {
       type: 'line',
       source: 'selection',
       filter: ['==', ['get', 'kind'], 'delta'],
-      paint: { 'line-color': '#c5b7e2', 'line-width': 2, 'line-dasharray': [2, 2] },
+      paint: { 'line-color': '#c2203a', 'line-width': 2, 'line-dasharray': [2, 2] },
     });
     map.addLayer({
       id: 'selected-point',
@@ -553,9 +548,9 @@ function startMap() {
       filter: ['!=', ['get', 'kind'], 'delta'],
       paint: {
         'circle-radius': 10,
-        'circle-color': ['case', ['==', ['get', 'kind'], 'proposed'], '#c5b7e2', '#f1d190'],
+        'circle-color': ['case', ['==', ['get', 'kind'], 'proposed'], '#c2203a', '#b4f03a'],
         'circle-stroke-width': 3,
-        'circle-stroke-color': '#fff',
+        'circle-stroke-color': '#1b0a38',
       },
     });
     map.on('click', (event) => {
@@ -564,7 +559,7 @@ function startMap() {
         $('#proposed-lat').value = event.lngLat.lat.toFixed(7);
         placing = false;
         proposalPreview();
-        notice('Proposed position set. Save a review to retain it.');
+        notice('Got it. Press Save to keep it.');
         return;
       }
       const feature = map.queryRenderedFeatures(event.point, { layers: ['tree-points'] })[0];
@@ -585,11 +580,9 @@ function startMap() {
   });
   map.on('zoomend', () => {
     $('#map-mode').textContent =
-      map.getZoom() < 14
-        ? 'Aggregated display grid · zoom in for assets'
-        : 'Individual source asset locations';
+      map.getZoom() < 14 ? 'Zoom in to see each tree' : 'Each dot is a tree';
   });
-  map.on('error', (e) => notice(`Map layer could not load: ${e.error.message}`, true));
+  map.on('error', (e) => notice(`Part of the map didn’t load: ${e.error.message}`, true));
   map.on('moveend', updateLabels);
 }
 
@@ -603,7 +596,7 @@ function updateLabels() {
     .slice(0, 40)) {
     const label = document.createElement('span');
     label.className = 'community-label';
-    label.textContent = community.name;
+    label.textContent = place(community.id);
     communityLabels.push(
       new maplibregl.Marker({ element: label, anchor: 'center' })
         .setLngLat(community.center.coordinates)
@@ -614,9 +607,9 @@ function updateLabels() {
 
 function setWorkspaceEnabled(enabled: boolean) {
   document
-    .querySelectorAll<
-      HTMLInputElement | HTMLSelectElement | HTMLButtonElement
-    >('#community, #flag, #search, #search-button, #more, #reset-nearby, #export-button, #about-button, #layers-button, [data-layer]')
+    .querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>(
+      '#community, #flag, #search, #search-button, #more, #reset-nearby, #export-button, #about-button, #layers-button, [data-layer]',
+    )
     .forEach((control) => {
       control.disabled = !enabled;
     });
@@ -628,14 +621,14 @@ async function main() {
     meta = await request<Meta>('/api/meta');
     $('#dataset-count').textContent = number(meta.report.rows);
     $('#source-date').textContent =
-      `Frozen ${new Date(meta.manifest.retrieved_utc).toLocaleDateString('en-CA')}`;
+      `City of Calgary, copied ${new Date(meta.manifest.retrieved_utc).toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric' })}`;
     $('#community').innerHTML += meta.communities
-      .map((c) => `<option value="${escape(c.id)}">${escape(c.name)}</option>`)
+      .map((c) => `<option value="${escape(c.id)}">${escape(place(c.id))}</option>`)
       .join('');
     startMap();
   } catch (e) {
     failed(e);
-    $('#list-summary').textContent = 'Source unavailable. Reload the page to retry.';
+    $('#list-summary').textContent = 'The database isn’t answering. Reload to try again.';
     setWorkspaceEnabled(false);
   }
 }

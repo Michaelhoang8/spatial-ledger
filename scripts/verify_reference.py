@@ -254,7 +254,7 @@ if __name__ == "__main__":
     parser.add_argument("--dsn", default=os.environ.get("SPATIAL_DSN", DEFAULT_DSN))
     args = parser.parse_args()
     result = verify(args.dsn)
-    path = ROOT / "docs/validation/spatial-reference.json"
+    path = ROOT / "runtime/spatial-reference.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(

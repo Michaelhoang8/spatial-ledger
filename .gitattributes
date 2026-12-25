@@ -5,4 +5,6 @@
 *.woff2 -text
 *.ttf -text
 sources/**/metadata.json -text
-docs/validation/frontend-build.log -whitespace
+*.webp -text
+bugs/fonts/*.txt -text
+licenses/* -text
